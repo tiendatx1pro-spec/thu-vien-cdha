@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư viện Khoa CĐHA 2026 – BVĐK Vân Đình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-700 to-blue-900 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="library" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Thư viện Khoa CĐHA 2026</h1>
+          <p class="text-xs text-slate-500 truncate">BVĐK Vân Đình • Tài liệu KTV &amp; Điều dưỡng</p>
+        </div>
+      </div>
+
+      <button type="button" id="refreshBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-semibold shrink-0 transition">
+        <i data-lucide="refresh-cw" id="refreshIcon" class="w-3.5 h-3.5"></i>
+        <span>Làm mới</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Loading -->
+    <div id="loadingBox" class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+      <div class="w-9 h-9 rounded-full border-4 border-sky-200 border-t-sky-700 animate-spin mx-auto"></div>
+      <div class="text-sm font-semibold text-slate-800">Đang đồng bộ danh mục tài liệu từ Google Drive...</div>
+    </div>
+
+    <!-- Error -->
+    <div id="errorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-4 text-xs text-rose-800 space-y-2">
+      <div id="errorMsg" class="font-medium"></div>
+      <button type="button" id="retryBtn" class="px-3 py-1.5 rounded-lg bg-rose-700 text-white text-xs font-medium hover:bg-rose-800">Thử tải lại</button>
+    </div>
+
+    <!-- App Body -->
+    <div id="appBody" class="hidden space-y-4">
+
+      <!-- Search & Category Pills -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Tìm nhanh tên tài liệu (VD: MRI, CLVT, X-Quang, mô tả, bảng kiểm, siêu âm...)"
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+            />
+            <button type="button" id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" aria-label="Xóa tìm kiếm">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-2 text-xs text-slate-500 px-1">
+            <span id="statsText" class="font-medium text-slate-700"></span>
+            <span id="syncedText" class="text-[11px] text-slate-400"></span>
+          </div>
+        </div>
+
+        <!-- Hiển thị đầy đủ tất cả chuyên mục tự động xuống dòng -->
+        <div id="sectionPills" class="flex flex-wrap items-center gap-2 pt-1"></div>
+      </div>
+
+      <!-- Sections List -->
+      <div id="sectionsContainer" class="space-y-4"></div>
+
+      <!-- Empty State -->
+      <div id="emptyBox" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-2">
+        <p class="text-sm font-semibold text-slate-700">Không tìm thấy tài liệu phù hợp</p>
+        <button type="button" id="resetBtn" class="px-4 py-2 rounded-xl bg-sky-700 text-white text-xs font-medium hover:bg-sky-800">Xem tất cả</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-3.5 mt-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between text-xs text-slate-500">
+      <span>Khoa Chẩn đoán hình ảnh – BVĐK Vân Đình</span>
+      <a id="rootFolderLink" href="https://drive.google.com/drive/folders/16dSay2RAPwQZD9zXGTl2rST6FIx7nt1i" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline font-medium">Mở thư mục Drive gốc</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg"></div>
+
+  <script>
+    // Đường link API Google Apps Script của bạn (đã gắn sẵn)
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzRmWF63ZFNa7VtTsWaf3wMiBh25BkaPMdyOb3Uzl1W623NTNKUqhro8n8zPI_E58d8/exec';
+    const LOCAL_CACHE_KEY = 'cdha_2026_cached_tree_v3';
+
+    const state = {
+      sections: [],
+      totalFiles: 0,
+      selectedSectionId: 'all',
+      search: ''
+    };
+
+    function normalize(s) {
+      return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function badgeStyle(type) {
+      if (type === 'PDF') return 'bg-rose-50 text-rose-700 border-rose-200';
+      if (type === 'Word') return 'bg-blue-50 text-blue-700 border-blue-200';
+      if (type === 'Excel') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      return 'bg-slate-100 text-slate-700 border-slate-200';
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function applyData(res) {
+      document.getElementById('loadingBox').classList.add('hidden');
+      document.getElementById('errorBox').classList.add('hidden');
+      document.getElementById('appBody').classList.remove('hidden');
+
+      state.sections = res.sections || [];
+      state.totalFiles = res.totalFiles || 0;
+      document.getElementById('statsText').textContent = `${state.sections.length} chuyên mục • ${state.totalFiles} tài liệu`;
+      document.getElementById('syncedText').textContent = res.syncedAt ? `(${res.syncedAt})` : '';
+      if (res.rootUrl) document.getElementById('rootFolderLink').href = res.rootUrl;
+      render();
+    }
+
+    async function fetchFromDrive(forceRefresh) {
+      const icon = document.getElementById('refreshIcon');
+      if (icon) icon.classList.add('animate-spin');
+
+      try {
+        const url = forceRefresh ? `${API_URL}?refresh=1&t=${Date.now()}` : API_URL;
+        // credentials: 'omit' đảm bảo Safari/Chrome không gửi cookie đa tài khoản Google -> miễn nhiễm lỗi 100%
+        const response = await fetch(url, {
+          method: 'GET',
+          redirect: 'follow',
+          credentials: 'omit'
+        });
+
+        if (!response.ok) {
+          throw new Error('Máy chủ Google trả về mã lỗi ' + response.status);
+        }
+
+        const res = await response.json();
+        if (!res || !res.ok) {
+          throw new Error((res && res.error) || 'Dữ liệu trả về chưa đúng định dạng JSON.');
+        }
+
+        try {
+          localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(res));
+        } catch (e) {}
+
+        applyData(res);
+        if (forceRefresh) showToast('Đã cập nhật dữ liệu mới nhất từ Drive');
+      } catch (err) {
+        if (state.sections.length === 0) {
+          document.getElementById('loadingBox').classList.add('hidden');
+          document.getElementById('errorMsg').textContent =
+            'Chưa tải được dữ liệu JSON từ Apps Script (' + (err.message || err) + '). Hãy kiểm tra bạn đã cập nhật Code.gs bản JSON API và bấm Triển khai -> Phiên bản mới chưa.';
+          document.getElementById('errorBox').classList.remove('hidden');
+        } else if (forceRefresh) {
+          showToast('Không thể làm mới lúc này, đang dùng dữ liệu đã lưu');
+        }
+      } finally {
+        if (icon) icon.classList.remove('animate-spin');
+      }
+    }
+
+    function render() {
+      const pills = document.getElementById('sectionPills');
+      const allActive = state.selectedSectionId === 'all';
+      let pillHtml = `<button type="button" data-sec="all" class="sec-pill px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${allActive ? 'bg-sky-700 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">Tất cả (${state.totalFiles})</button>`;
+
+      state.sections.forEach(sec => {
+        const active = state.selectedSectionId === sec.id;
+        pillHtml += `<button type="button" data-sec="${esc(sec.id)}" class="sec-pill px-3 py-1.5 rounded-lg text-xs font-medium border transition ${active ? 'bg-sky-700 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${esc(sec.name)} (${sec.files.length})</button>`;
+      });
+      pills.innerHTML = pillHtml;
+
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
+
+      const q = normalize(state.search.trim());
+      const visibleSections = [];
+
+      state.sections.forEach(sec => {
+        if (state.selectedSectionId !== 'all' && sec.id !== state.selectedSectionId) return;
+        const secMatched = q && normalize(sec.name).includes(q);
+        const matchedFiles = sec.files.filter(f => {
+          if (!q || secMatched) return true;
+          return normalize(`${f.name} ${f.subPath} ${f.type}`).includes(q);
+        });
+        if (matchedFiles.length > 0 || !q) {
+          visibleSections.push({ ...sec, files: matchedFiles });
+        }
+      });
+
+      const container = document.getElementById('sectionsContainer');
+      const emptyBox = document.getElementById('emptyBox');
+
+      if (visibleSections.length === 0) {
+        container.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      container.innerHTML = visibleSections.map(sec => {
+        const rows = sec.files.length === 0
+          ? `<div class="px-4 py-4 text-xs text-slate-400 italic">Chưa có tệp nào trong mục này.</div>`
+          : sec.files.map(f => `
+              <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-sky-50/70 transition border-t border-slate-100 group">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="mt-0.5 px-2 py-0.5 rounded-md border text-[11px] font-semibold shrink-0 ${badgeStyle(f.type)}">${esc(f.type)}</span>
+                  <div class="min-w-0">
+                    <div class="text-sm font-medium text-slate-800 group-hover:text-sky-800 break-words leading-snug">${esc(f.name)}</div>
+                    ${f.subPath ? `<div class="text-[11px] text-slate-400 mt-0.5 truncate">📁 ${esc(f.subPath)}</div>` : ''}
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="hidden sm:inline text-[11px] text-slate-400">${esc(f.updated)}</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 group-hover:bg-sky-700 group-hover:text-white text-slate-700 text-xs font-medium transition">
+                    Mở <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </span>
+                </div>
+              </a>
+            `).join('');
+
+        return `
+          <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="px-4 py-3 bg-slate-50/90 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="folder-open" class="w-4 h-4 text-sky-700 shrink-0"></i>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate">${esc(sec.name)}</h2>
+                <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-semibold shrink-0">${sec.files.length}</span>
+              </div>
+              <a href="${esc(sec.url)}" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-700 hover:underline font-medium shrink-0">
+                Mở thư mục
+              </a>
+            </div>
+            <div>${rows}</div>
+          </section>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function bindEvents() {
+      document.getElementById('sectionPills').addEventListener('click', e => {
+        const btn = e.target.closest('button.sec-pill');
+        if (!btn) return;
+        state.selectedSectionId = btn.dataset.sec;
+        render();
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', e => {
+        state.search = e.target.value;
+        render();
+      });
+
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        render();
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        state.selectedSectionId = 'all';
+        state.search = '';
+        searchInput.value = '';
+        render();
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', () => fetchFromDrive(true));
+      document.getElementById('retryBtn').addEventListener('click', () => fetchFromDrive(true));
+    }
+
+    function init() {
+      bindEvents();
+      if (window.lucide) lucide.createIcons();
+
+      // Hiển thị tức thì từ bộ nhớ máy nếu có, đồng thời cập nhật ngầm từ Drive
+      try {
+        const cached = JSON.parse(localStorage.getItem(LOCAL_CACHE_KEY) || 'null');
+        if (cached && cached.ok && Array.isArray(cached.sections)) {
+          applyData(cached);
+        }
+      } catch (e) {}
+
+      fetchFromDrive(false);
+    }
+
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>
