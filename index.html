@@ -3,161 +3,2466 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thư viện Khoa CĐHA 2026 – BVĐK Vân Đình</title>
+  <title>Thư viện Khoa Chẩn đoán hình ảnh – BVĐK Vân Đình</title>
+  <meta name="description" content="Thư viện tài liệu nội bộ Khoa Chẩn đoán hình ảnh – Bệnh viện Đa khoa Vân Đình: quy trình kỹ thuật, bảng kiểm, bản mô tả công việc, an toàn người bệnh và thông tư chuyên môn." />
+
+  <!-- Open Graph / Chia sẻ Zalo -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Thư viện Khoa Chẩn đoán hình ảnh – BVĐK Vân Đình" />
+  <meta property="og:description" content="Tra cứu nhanh quy trình kỹ thuật, bảng kiểm, bản mô tả công việc, xử trí phản vệ và văn bản chuyên môn khoa CĐHA." />
+  <meta property="og:image" content="./anh-tap-the-khoa.jpg" />
+
+  <!-- Inline SVG Favicon (tránh lỗi 404 favicon.ico) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c4a6e'/%3E%3Cpath d='M18 18h10v28H18zM32 22h6v24h-6zM42 18l8 27-5.5 1.7-8-27z' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Google Font Be Vietnam Pro (tối ưu dấu tiếng Việt) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f0f7ff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --ink-muted: #64748b;
+
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --primary-dark: #0b3558;
+      --primary-soft: #e0f2fe;
+      --primary-softer: #f0f9ff;
+
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 26px -8px rgba(11, 53, 88, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 22px 48px -12px rgba(11, 53, 88, 0.24), 0 6px 16px rgba(15, 23, 42, 0.08);
+
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+      --container: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f8fafc;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* ================= TOP HEADER ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #0369a1 0%, #0b3558 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(3, 105, 161, 0.25);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 520px) {
+      .brand-name {
+        font-size: 15.5px;
+      }
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid #bae6fd;
+      background: var(--primary-softer);
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .btn-refresh:hover {
+      background: var(--primary-soft);
+      border-color: #7dd3fc;
+    }
+
+    .btn-refresh:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .btn-label-mobile-hide {
+      display: none;
+    }
+
+    @media (min-width: 520px) {
+      .topbar-actions {
+        gap: 8px;
+      }
+      .btn-ghost,
+      .btn-refresh {
+        padding: 0 12px;
+      }
+      .btn-label-mobile-hide {
+        display: inline;
+      }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinning {
+      animation: spin 0.85s linear infinite;
+    }
+
+    /* ================= MAIN ================= */
+    .main {
+      flex: 1;
+      padding: 18px 0 40px;
+    }
+
+    @media (min-width: 768px) {
+      .main {
+        padding: 22px 0 48px;
+      }
+    }
+
+    /* ================= HERO BANNER (ẢNH TẬP THỂ KHOA) ================= */
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b3558 0%, #0369a1 100%);
+      border: 1px solid rgba(11, 53, 88, 0.14);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1024 / 473;
+      background: #0b3558;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 14%;
+      transition: transform 420ms var(--ease);
+    }
+
+    .hero-photo-wrap:hover .hero-photo {
+      transform: scale(1.015);
+    }
+
+    /* Trên di động: ảnh giữ đúng tỷ lệ 1024/473 toàn cảnh, chữ nằm gọn phía dưới không che mặt ai */
+    .hero-scrim {
+      display: none;
+    }
+
+    .hero-zoom-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(11, 35, 58, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      transition: background 160ms var(--ease);
+    }
+
+    .hero-zoom-btn:hover {
+      background: rgba(11, 35, 58, 0.84);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 16px 18px 18px;
+      background: linear-gradient(135deg, #0b3558 0%, #0e4a77 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      margin: 0;
+    }
+
+    .hero-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 3px 0 4px;
+      color: #ffffff;
+    }
+
+    .hero-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(241, 245, 249, 0.9);
+      margin: 0;
+      max-width: 660px;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      padding-top: 4px;
+      font-size: 12px;
+      color: #e0f2fe;
+    }
+
+    .hero-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .hero-sync-time {
+      color: rgba(224, 242, 254, 0.85);
+      font-size: 12px;
+    }
+
+    /* Trên máy tính / tablet ngang: ảnh làm nền banner với lớp phủ dịu chỉ ở mép dưới áo blouse, giữ sáng rõ 100% khuôn mặt */
+    @media (min-width: 768px) {
+      .hero-card {
+        display: block;
+        margin-bottom: 16px;
+      }
+
+      .hero-photo-wrap {
+        aspect-ratio: auto;
+        height: 372px;
+      }
+
+      .hero-photo {
+        object-position: center 12%;
+      }
+
+      .hero-scrim {
+        display: block;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          to top,
+          rgba(7, 27, 47, 0.93) 0%,
+          rgba(7, 27, 47, 0.72) 26%,
+          rgba(7, 27, 47, 0.24) 48%,
+          rgba(7, 27, 47, 0.0) 68%
+        );
+      }
+
+      .hero-zoom-btn {
+        top: 14px;
+        right: 16px;
+        bottom: auto;
+      }
+
+      .hero-content {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: transparent;
+        padding: 20px 26px 22px;
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        pointer-events: none;
+      }
+
+      .hero-content-left,
+      .hero-meta-bar {
+        pointer-events: auto;
+      }
+
+      .hero-title {
+        font-size: 25px;
+        text-shadow: 0 2px 10px rgba(7, 27, 47, 0.45);
+      }
+
+      .hero-desc {
+        font-size: 13.5px;
+        text-shadow: 0 1px 6px rgba(7, 27, 47, 0.45);
+      }
+
+      .hero-meta-bar {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 5px;
+        flex-shrink: 0;
+        padding-top: 0;
+      }
+    }
+
+    /* Fallback khi ảnh chưa được tải lên repo */
+    .hero-card.no-photo .hero-photo-wrap {
+      display: none;
+    }
+
+    .hero-card.no-photo .hero-content {
+      position: relative;
+      background: linear-gradient(135deg, #0b3558 0%, #0369a1 100%);
+      padding: 24px 26px;
+    }
+
+    /* ================= SEARCH & QUICK TAGS HUB ================= */
+    .search-hub {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .search-hub {
+        padding: 16px 18px;
+      }
+    }
+
+    .search-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--ink-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 76px 0 42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 14.5px;
+      transition: border-color 160ms var(--ease), background 160ms var(--ease), box-shadow 160ms var(--ease);
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.14);
+    }
+
+    .search-right {
+      position: absolute;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kbd-hint {
+      display: none;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      pointer-events: none;
+    }
+
+    @media (min-width: 768px) {
+      .kbd-hint {
+        display: inline-block;
+      }
+    }
+
+    .search-clear {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 150ms var(--ease);
+    }
+
+    .search-clear:hover {
+      background: #cbd5e1;
+      color: var(--ink);
+    }
+
+    .quick-tags-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .quick-tags-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-tags-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .qtag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 150ms var(--ease);
+    }
+
+    .qtag:hover {
+      border-color: #7dd3fc;
+      background: var(--primary-softer);
+      color: var(--primary-dark);
+    }
+
+    .qtag.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .qtag.urgent {
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .qtag.urgent:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    .qtag.urgent.active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* ================= ESSENTIAL SHORTCUTS (TRUY CẬP NHANH) ================= */
+    .shortcuts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .shortcuts-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .shortcut-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-xs);
+      transition: transform 150ms var(--ease), box-shadow 150ms var(--ease), border-color 150ms var(--ease), background 150ms var(--ease);
+    }
+
+    .shortcut-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--border-strong);
+    }
+
+    .shortcut-card.active {
+      border-color: var(--primary);
+      background: var(--primary-softer);
+    }
+
+    .shortcut-card.is-danger {
+      border-color: var(--danger-border);
+      background: linear-gradient(90deg, #fff5f5 0%, #ffffff 36%);
+    }
+
+    .shortcut-card.is-danger.active {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .shortcut-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .shortcut-icon.danger {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .shortcut-icon.safety {
+      background: #fef3c7;
+      color: var(--amber);
+    }
+
+    .shortcut-icon.pinned {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .shortcut-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .shortcut-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .shortcut-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shortcut-count {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ================= WORKSPACE 2-COLUMN LAYOUT ================= */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .workspace {
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 22px;
+      }
+    }
+
+    /* Sidebar (Desktop) */
+    .sidebar {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .sidebar {
+        display: block;
+        position: sticky;
+        top: 76px;
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 14px 12px;
+        box-shadow: var(--shadow-sm);
+        scrollbar-width: thin;
+      }
+    }
+
+    .sidebar-heading {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      padding: 4px 10px 8px;
+      margin: 0;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-2);
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.38;
+      transition: background 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .nav-item:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: var(--primary-softer);
+      border-color: #bae6fd;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .nav-num {
+      min-width: 24px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--ink-2);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .nav-item.active .nav-num {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-num.is-safety {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .nav-item.active .nav-num.is-safety {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .nav-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .nav-item.active .nav-count {
+      background: #ffffff;
+      border-color: #bae6fd;
+      color: var(--primary-dark);
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 6px;
+    }
+
+    .type-filters {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 0 4px;
+    }
+
+    .type-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 140ms var(--ease);
+    }
+
+    .type-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .type-pill.active {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    .sidebar-drive-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 14px 4px 2px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--border-strong);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .sidebar-drive-link:hover {
+      background: var(--primary-softer);
+      border-color: var(--primary);
+    }
+
+    /* ================= MOBILE CATEGORY BAR ================= */
+    .mobile-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-controls {
+        display: none;
+      }
+    }
+
+    .mobile-cat-trigger {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .mobile-cat-trigger-text {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ================= CONTENT TOOLBAR ================= */
+    .content-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .result-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .result-status strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .btn-clear-filters {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #bae6fd;
+      background: var(--primary-softer);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 140ms var(--ease);
+    }
+
+    .btn-clear-filters:hover {
+      background: var(--primary-soft);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sort-select {
+      height: 36px;
+      padding: 0 28px 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;
+      appearance: none;
+      -webkit-appearance: none;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-collapse-all {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 140ms var(--ease);
+    }
+
+    .btn-collapse-all:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    @media (min-width: 640px) {
+      .btn-collapse-all {
+        display: inline-flex;
+      }
+    }
+
+    /* ================= SECTIONS & DOCUMENT LIST ================= */
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-card.is-safety {
+      border-color: #fecaca;
+    }
+
+    .section-header {
+      padding: 13px 16px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-card.is-safety .section-header {
+      background: #fff7f7;
+      border-bottom-color: #fee2e2;
+    }
+
+    .section-card.collapsed .section-header {
+      border-bottom: none;
+    }
+
+    .section-header-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+    }
+
+    .section-code {
+      min-width: 28px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-card.is-safety .section-code {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .section-title-group {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .section-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .section-count-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .safety-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: var(--danger);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .section-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .folder-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: transparent;
+      transition: background 140ms var(--ease);
+      white-space: nowrap;
+    }
+
+    .folder-link:hover {
+      background: var(--primary-soft);
+    }
+
+    .collapse-chevron {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 180ms var(--ease), background 140ms var(--ease);
+    }
+
+    .collapse-chevron:hover {
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--ink);
+    }
+
+    .section-card.collapsed .collapse-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .section-card.collapsed .doc-list {
+      display: none;
+    }
+
+    /* ================= DOCUMENT ROW ================= */
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .doc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px 16px;
+      border-top: 1px solid #f1f5f9;
+      transition: background 140ms var(--ease);
+    }
+
+    .doc-row:first-child {
+      border-top: none;
+    }
+
+    .doc-row:hover {
+      background: var(--surface-hover);
+    }
+
+    @media (min-width: 720px) {
+      .doc-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+    }
+
+    .doc-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .file-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 25px;
+      padding: 0 7px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .badge-pdf {
+      background: #fff1f2;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+
+    .badge-word {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .badge-excel {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    .badge-img {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .badge-other {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .doc-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .doc-title-link {
+      display: inline;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+      word-break: break-word;
+      transition: color 140ms var(--ease);
+    }
+
+    .doc-row:hover .doc-title-link {
+      color: var(--primary-dark);
+    }
+
+    .doc-title-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    mark.hl {
+      background: #fef08a;
       color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .doc-new-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .doc-cat-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--ink-2);
+      font-size: 11.5px;
+      font-weight: 500;
+      max-width: 100%;
+    }
+
+    .doc-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      padding-left: 55px;
+    }
+
+    @media (min-width: 720px) {
+      .doc-actions {
+        padding-left: 0;
+      }
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 140ms var(--ease);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .icon-btn.pinned {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #d97706;
+    }
+
+    .btn-preview {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 140ms var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn-preview:hover {
+      border-color: #7dd3fc;
+      background: var(--primary-softer);
+      color: var(--primary-dark);
+    }
+
+    .btn-open {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 140ms var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn-open:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* ================= STATES (LOADING / ERROR / EMPTY) ================= */
+    .state-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .state-box.dashed {
+      border-style: dashed;
+      border-color: var(--border-strong);
+    }
+
+    .state-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 10px 0 6px;
+    }
+
+    .state-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0 auto 16px;
+      max-width: 420px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 150ms var(--ease);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .spinner-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3.5px solid #bae6fd;
+      border-top-color: var(--primary);
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto;
+    }
+
+    .sync-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    /* ================= MODALS & DRAWERS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+
+    .modal-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .modal-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .modal-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .preview-frame-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 68vh;
+      background: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-frame {
+      width: 100%;
+      flex: 1;
+      min-height: 68vh;
+      border: none;
+      background: #ffffff;
+    }
+
+    .preview-hint-bar {
+      padding: 8px 16px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Photo Lightbox */
+    .lightbox-panel {
+      width: 100%;
+      max-width: 1080px;
+      background: #0b1c2d;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lightbox-img {
+      width: 100%;
+      height: auto;
+      max-height: 80vh;
+      display: block;
+      object-fit: contain;
+      background: #07131f;
+    }
+
+    .lightbox-bar {
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #f1f5f9;
+      font-size: 13px;
+    }
+
+    /* Mobile Category Bottom Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 540px;
+      max-height: 82vh;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .sheet-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sheet-body {
+      padding: 12px 14px 20px;
+      overflow-y: auto;
+    }
+
+    /* ================= FOOTER & FLOATING CONTROLS ================= */
+    .footer {
+      margin-top: auto;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-link {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      z-index: 45;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 160ms var(--ease), background 160ms var(--ease);
+    }
+
+    .back-top:hover {
+      transform: translateY(-2px);
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 70;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      max-width: calc(100vw - 32px);
+      text-align: center;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-700 to-blue-900 text-white flex items-center justify-center shrink-0 shadow-sm">
-          <i data-lucide="library" class="w-5 h-5"></i>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" id="brandHome" class="brand" aria-label="Về đầu trang Thư viện Khoa CĐHA">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m16 6 4 14"/>
+            <path d="M12 6v14"/>
+            <path d="M8 8v12"/>
+            <path d="M4 4v16"/>
+          </svg>
         </div>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Thư viện Khoa CĐHA 2026</h1>
-          <p class="text-xs text-slate-500 truncate">BVĐK Vân Đình • Tài liệu KTV &amp; Điều dưỡng</p>
+        <div class="brand-text">
+          <div class="brand-name">Thư viện Khoa CĐHA</div>
+          <div class="brand-sub">Bệnh viện Đa khoa Vân Đình</div>
         </div>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" id="shareSiteBtn" class="btn-ghost" title="Sao chép đường link gọn để gửi qua Zalo">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span class="btn-label-mobile-hide">Chia sẻ</span>
+        </button>
+
+        <button type="button" id="refreshBtn" class="btn-refresh" title="Đồng bộ dữ liệu mới nhất từ Google Drive">
+          <svg id="refreshIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          <span>Làm mới</span>
+        </button>
       </div>
-
-      <button type="button" id="refreshBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-semibold shrink-0 transition">
-        <i data-lucide="refresh-cw" id="refreshIcon" class="w-3.5 h-3.5"></i>
-        <span>Làm mới</span>
-      </button>
     </div>
   </header>
 
-  <!-- MAIN -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+  <!-- MAIN CONTENT -->
+  <main id="top" class="main">
+    <div class="container">
 
-    <!-- Loading -->
-    <div id="loadingBox" class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
-      <div class="w-9 h-9 rounded-full border-4 border-sky-200 border-t-sky-700 animate-spin mx-auto"></div>
-      <div class="text-sm font-semibold text-slate-800">Đang đồng bộ danh mục tài liệu từ Google Drive...</div>
-    </div>
-
-    <!-- Error -->
-    <div id="errorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-4 text-xs text-rose-800 space-y-2">
-      <div id="errorMsg" class="font-medium"></div>
-      <button type="button" id="retryBtn" class="px-3 py-1.5 rounded-lg bg-rose-700 text-white text-xs font-medium hover:bg-rose-800">Thử tải lại</button>
-    </div>
-
-    <!-- App Body -->
-    <div id="appBody" class="hidden space-y-4">
-
-      <!-- Search & Category Pills -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input
-              type="text"
-              id="searchInput"
-              placeholder="Tìm nhanh tên tài liệu (VD: MRI, CLVT, X-Quang, mô tả, bảng kiểm, siêu âm...)"
-              class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
-            />
-            <button type="button" id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" aria-label="Xóa tìm kiếm">
-              <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-          </div>
-          <div class="flex items-center justify-between sm:justify-end gap-2 text-xs text-slate-500 px-1">
-            <span id="statsText" class="font-medium text-slate-700"></span>
-            <span id="syncedText" class="text-[11px] text-slate-400"></span>
-          </div>
+      <!-- HERO BANNER VỚI ẢNH TẬP THỂ KHOA -->
+      <section id="heroCard" class="hero-card" aria-label="Giới thiệu Thư viện Khoa Chẩn đoán hình ảnh">
+        <div id="heroPhotoTrigger" class="hero-photo-wrap">
+          <img
+            id="heroPhoto"
+            class="hero-photo"
+            src="./anh-tap-the-khoa.jpg"
+            alt="Tập thể cán bộ, kỹ thuật viên và điều dưỡng Khoa Chẩn đoán hình ảnh – BVĐK Vân Đình"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <button type="button" id="openLightboxBtn" class="hero-zoom-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>
+            <span>Xem ảnh tập thể</span>
+          </button>
         </div>
 
-        <!-- Hiển thị đầy đủ tất cả chuyên mục tự động xuống dòng -->
-        <div id="sectionPills" class="flex flex-wrap items-center gap-2 pt-1"></div>
+        <div class="hero-content">
+          <div class="hero-content-left">
+            <p class="hero-eyebrow">Khoa Chẩn đoán hình ảnh • BVĐK Vân Đình</p>
+            <h1 class="hero-title">Thư viện tài liệu chuyên môn 2026</h1>
+            <p class="hero-desc">Tra cứu nhanh quy trình kỹ thuật, bảng kiểm, bản mô tả công việc, an toàn NB &amp; thông tư.</p>
+          </div>
+
+          <div class="hero-meta-bar">
+            <div class="hero-stat-pill" id="heroStats">Đang tải danh mục...</div>
+            <div class="hero-sync-time" id="heroSynced"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- THÔNG BÁO KHI DÙNG DỮ LIỆU DỰ PHÒNG -->
+      <div id="syncNotice" class="sync-banner hidden" role="status">
+        <span id="syncNoticeText">Đang hiển thị bản lưu sẵn. Bấm "Làm mới" để đồng bộ trực tiếp từ Google Drive.</span>
+        <button type="button" id="retryInlineBtn" class="btn-ghost" style="height:30px;padding:0 10px;font-size:12px;">Thử lại</button>
       </div>
 
-      <!-- Sections List -->
-      <div id="sectionsContainer" class="space-y-4"></div>
+      <!-- LOADING -->
+      <div id="loadingBox" class="state-box">
+        <div class="spinner-ring"></div>
+        <div class="state-title">Đang đồng bộ danh mục tài liệu từ Google Drive...</div>
+        <div class="state-desc">Vui lòng chờ trong giây lát để cập nhật đầy đủ các chuyên mục của khoa.</div>
+      </div>
 
-      <!-- Empty State -->
-      <div id="emptyBox" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-2">
-        <p class="text-sm font-semibold text-slate-700">Không tìm thấy tài liệu phù hợp</p>
-        <button type="button" id="resetBtn" class="px-4 py-2 rounded-xl bg-sky-700 text-white text-xs font-medium hover:bg-sky-800">Xem tất cả</button>
+      <!-- APP BODY -->
+      <div id="appBody" class="hidden">
+
+        <!-- THANH TÌM KIẾM THÔNG MINH & THẺ CHỌN NHANH THEO MÁY / CHỦ ĐỀ -->
+        <section class="search-hub" aria-label="Tìm kiếm và lọc nhanh tài liệu">
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input
+              type="text"
+              inputmode="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Tìm nhanh: MRI, CLVT, X-quang, siêu âm, điện tim, phản vệ, thông tư..."
+              autocomplete="off"
+              aria-label="Tìm kiếm tài liệu theo tên, máy hoặc chuyên mục"
+            />
+            <div class="search-right">
+              <kbd class="kbd-hint" id="kbdHint">/</kbd>
+              <button type="button" id="clearSearchBtn" class="search-clear hidden" aria-label="Xóa từ khóa tìm kiếm">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="quick-tags-row" id="quickTagsRow" role="group" aria-label="Lọc nhanh theo kỹ thuật và chủ đề">
+            <span class="quick-tags-label">Tìm nhanh:</span>
+            <button type="button" class="qtag urgent" data-tag="phan ve">Phản vệ</button>
+            <button type="button" class="qtag" data-tag="mri">MRI / CHT</button>
+            <button type="button" class="qtag" data-tag="clvt">CLVT / CT</button>
+            <button type="button" class="qtag" data-tag="x-quang">X-Quang</button>
+            <button type="button" class="qtag" data-tag="sieu am">Siêu âm</button>
+            <button type="button" class="qtag" data-tag="dien tim">Điện tim</button>
+            <button type="button" class="qtag" data-tag="an toan">An toàn NB</button>
+            <button type="button" class="qtag" data-tag="mo ta cong viec">Mô tả CV</button>
+            <button type="button" class="qtag" data-tag="quy trinh ky thuat">QTKT</button>
+            <button type="button" class="qtag" data-tag="thong tu">Thông tư</button>
+          </div>
+        </section>
+
+        <!-- TRUY CẬP NHANH THIẾT YẾU (CẤP CỨU • AN TOÀN • ĐÃ GHIM) -->
+        <section class="shortcuts-grid" aria-label="Truy cập nhanh ưu tiên">
+          <button type="button" id="shortcutAnaphylaxis" class="shortcut-card is-danger">
+            <div class="shortcut-icon danger" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </div>
+            <div class="shortcut-body">
+              <div class="shortcut-title">Xử trí Phản vệ (Cấp cứu)</div>
+              <div class="shortcut-sub">Thẻ học nhanh &amp; Thông tư 51/2017</div>
+            </div>
+            <span class="shortcut-count" id="countAnaphylaxis">0</span>
+          </button>
+
+          <button type="button" id="shortcutSafety" class="shortcut-card">
+            <div class="shortcut-icon safety" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div class="shortcut-body">
+              <div class="shortcut-title">An toàn NB &amp; Cản quang</div>
+              <div class="shortcut-sub">Bảng kiểm tiêm thuốc &amp; Điện quang</div>
+            </div>
+            <span class="shortcut-count" id="countSafety">0</span>
+          </button>
+
+          <button type="button" id="shortcutPinned" class="shortcut-card">
+            <div class="shortcut-icon pinned" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="shortcut-body">
+              <div class="shortcut-title">Tài liệu đã ghim của tôi</div>
+              <div class="shortcut-sub" id="pinnedHint">Bấm ★ cạnh tài liệu hay dùng để lưu</div>
+            </div>
+            <span class="shortcut-count" id="countPinned">0</span>
+          </button>
+        </section>
+
+        <!-- THANH CHỌN CHUYÊN MỤC GỌN TRÊN ĐIỆN THOẠI -->
+        <div class="mobile-controls">
+          <button type="button" id="openCatSheetBtn" class="mobile-cat-trigger" aria-haspopup="dialog">
+            <span class="mobile-cat-trigger-text">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span id="mobileCatLabel">Chuyên mục: Tất cả</span>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- KHÔNG GIAN 2 CỘT (SIDEBAR TRÁI + DANH SÁCH TÀI LIỆU PHẢI) -->
+        <div class="workspace">
+
+          <!-- SIDEBAR CHUYÊN MỤC (MÁY TÍNH) -->
+          <aside class="sidebar" aria-label="Danh mục chuyên mục tài liệu">
+            <h2 class="sidebar-heading">Chuyên mục tài liệu</h2>
+            <nav id="desktopCategoryNav" class="nav-list"></nav>
+
+            <div class="sidebar-divider"></div>
+
+            <h2 class="sidebar-heading">Định dạng tệp</h2>
+            <div id="desktopTypeFilters" class="type-filters"></div>
+
+            <a id="sidebarRootDrive" href="https://drive.google.com/drive/folders/16dSay2RAPwQZD9zXGTl2rST6FIx7nt1i" target="_blank" rel="noopener noreferrer" class="sidebar-drive-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+              <span>Mở Google Drive gốc</span>
+            </a>
+          </aside>
+
+          <!-- CỘT NỘI DUNG CHÍNH -->
+          <div class="content-col">
+            <div class="content-toolbar">
+              <div class="result-status">
+                <span id="resultCountText"></span>
+                <button type="button" id="clearAllFiltersBtn" class="btn-clear-filters hidden">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  <span>Xóa bộ lọc</span>
+                </button>
+              </div>
+
+              <div class="toolbar-right">
+                <label for="sortSelect" class="sr-only">Sắp xếp tài liệu</label>
+                <select id="sortSelect" class="sort-select" aria-label="Sắp xếp tài liệu">
+                  <option value="section">Theo chuyên mục</option>
+                  <option value="newest">Mới cập nhật nhất</option>
+                  <option value="name">Theo tên A → Z</option>
+                </select>
+
+                <button type="button" id="toggleCollapseAllBtn" class="btn-collapse-all" title="Thu gọn hoặc mở rộng tất cả chuyên mục">
+                  <span id="toggleCollapseLabel">Thu gọn</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- DANH SÁCH CHUYÊN MỤC / TÀI LIỆU -->
+            <div id="sectionsContainer" class="sections-stack"></div>
+
+            <!-- TRẠNG THÁI TRỐNG -->
+            <div id="emptyBox" class="state-box dashed hidden">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+              <div class="state-title" id="emptyTitle">Không tìm thấy tài liệu phù hợp</div>
+              <div class="state-desc" id="emptyDesc">Thử tìm bằng từ khóa ngắn hơn (VD: MRI, CLVT, X-quang, siêu âm, phản vệ) hoặc xóa bộ lọc đang chọn.</div>
+              <button type="button" id="resetBtn" class="btn-primary">Xem toàn bộ thư viện</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-3.5 mt-6">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between text-xs text-slate-500">
-      <span>Khoa Chẩn đoán hình ảnh – BVĐK Vân Đình</span>
-      <a id="rootFolderLink" href="https://drive.google.com/drive/folders/16dSay2RAPwQZD9zXGTl2rST6FIx7nt1i" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline font-medium">Mở thư mục Drive gốc</a>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Khoa Chẩn đoán hình ảnh – Bệnh viện Đa khoa Vân Đình</strong>
+        <span style="margin-left:6px;color:#94a3b8;">• Lưu trang ra màn hình chính điện thoại để tra cứu nhanh khi trực.</span>
+      </div>
+      <div class="footer-links">
+        <a id="rootFolderLink" href="https://drive.google.com/drive/folders/16dSay2RAPwQZD9zXGTl2rST6FIx7nt1i" target="_blank" rel="noopener noreferrer" class="footer-link">Mở thư mục Drive gốc ↗</a>
+      </div>
     </div>
   </footer>
 
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg"></div>
+  <!-- NÚT LÊN ĐẦU TRANG -->
+  <button type="button" id="backTopBtn" class="back-top hidden" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- MODAL XEM NHANH TÀI LIỆU -->
+  <div id="previewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h3 id="previewModalTitle" class="modal-title">Xem tài liệu</h3>
+          <div id="previewModalSub" class="modal-sub"></div>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" id="previewCopyBtn" class="btn-ghost" style="height:34px;padding:0 10px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span class="btn-label-mobile-hide">Chép link</span>
+          </button>
+          <a id="previewOpenDrive" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="height:34px;padding:0 12px;font-size:12.5px;">
+            <span>Mở Drive ↗</span>
+          </a>
+          <button type="button" id="closePreviewBtn" class="icon-btn" aria-label="Đóng cửa sổ xem nhanh">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="preview-frame-wrap">
+        <iframe id="previewIframe" class="preview-frame" title="Xem nhanh tài liệu Google Drive" allow="autoplay"></iframe>
+        <div class="preview-hint-bar">
+          <span>Mẹo: Nếu trình duyệt Zalo không hiển thị khung xem trước, hãy bấm <strong>Mở Drive ↗</strong> ở góc trên phải.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL XEM ẢNH TẬP THỂ KHOA -->
+  <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Ảnh tập thể Khoa Chẩn đoán hình ảnh">
+    <div class="lightbox-panel">
+      <img id="lightboxImg" class="lightbox-img" src="./anh-tap-the-khoa.jpg" alt="Tập thể Khoa Chẩn đoán hình ảnh – BVĐK Vân Đình" />
+      <div class="lightbox-bar">
+        <span><strong>Tập thể Khoa Chẩn đoán hình ảnh</strong> — Bệnh viện Đa khoa Vân Đình</span>
+        <button type="button" id="closeLightboxBtn" class="btn-ghost" style="height:32px;background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);color:#fff;">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NGĂN KÉO CHỌN CHUYÊN MỤC TRÊN ĐIỆN THOẠI -->
+  <div id="mobileCatSheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Chọn chuyên mục tài liệu">
+    <div class="sheet-panel">
+      <div class="sheet-header">
+        <strong style="font-size:15px;">Chọn chuyên mục &amp; định dạng</strong>
+        <button type="button" id="closeCatSheetBtn" class="icon-btn" aria-label="Đóng danh sách chuyên mục">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="sidebar-heading" style="padding-top:0;">Định dạng tệp</div>
+        <div id="mobileTypeFilters" class="type-filters" style="margin-bottom:14px;"></div>
+
+        <div class="sidebar-heading">Chuyên mục tài liệu</div>
+        <nav id="mobileCategoryNav" class="nav-list"></nav>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script>
-    // Đường link API Google Apps Script của bạn (đã gắn sẵn)
+    // =========================================================
+    // CẤU HÌNH KẾT NỐI GOOGLE DRIVE (GIỮ NGUYÊN API CỦA KHOA)
+    // =========================================================
     const API_URL = 'https://script.google.com/macros/s/AKfycbzRmWF63ZFNa7VtTsWaf3wMiBh25BkaPMdyOb3Uzl1W623NTNKUqhro8n8zPI_E58d8/exec';
-    const LOCAL_CACHE_KEY = 'cdha_2026_cached_tree_v3';
+    const LOCAL_CACHE_KEY = 'cdha_2026_cached_tree_v4';
+    const PINNED_STORAGE_KEY = 'cdha_2026_pinned_docs_v1';
+    const PREVIEW_MODE = false;
+
+    // Dữ liệu dự phòng giúp mở trang tức thì ngay cả khi mạng chậm hoặc Drive tạm gián đoạn
+    const FALLBACK_DATA = {"ok": true, "rootName": "1. Thư viện khoa CĐHA 2026", "rootUrl": "https://drive.google.com/drive/folders/16dSay2RAPwQZD9zXGTl2rST6FIx7nt1i", "sections": [{"id": "1-gvj1KyKiqtCG2v4xJGxS7leTyB08OEP", "name": "1. Giới thiệu về khoa CĐHA- BVĐK Vân Đình", "url": "https://drive.google.com/drive/folders/1-gvj1KyKiqtCG2v4xJGxS7leTyB08OEP", "files": [{"id": "1jTfbTYZxMeFqxdnQ_Vw0mM2smiciSMtj", "name": "Giới thiệu khoa CĐHA-2026 all.pdf", "subPath": "", "type": "PDF", "updated": "29/10/2026", "url": "https://drive.google.com/file/d/1jTfbTYZxMeFqxdnQ_Vw0mM2smiciSMtj/view?usp=drivesdk"}]}, {"id": "13XU2crHjM-VWwWf_x1ekb11ytgsHU4gS", "name": "2. Bản mô tả công việc KTV ĐDV khoa CĐHA 2026", "url": "https://drive.google.com/drive/folders/13XU2crHjM-VWwWf_x1ekb11ytgsHU4gS", "files": [{"id": "1BNZNwjPswnKQ23i4k96gF3fQ_F5Zsnk3", "name": "1. KTY trưởng- Bản mô tả công việc 2026.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1BNZNwjPswnKQ23i4k96gF3fQ_F5Zsnk3/view?usp=drivesdk"}, {"id": "1i8bGMDrwFGXagFxgdozTL18YM0qiWFUt", "name": "3. BMTCV ĐDV ghi siêu âm 2026.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1i8bGMDrwFGXagFxgdozTL18YM0qiWFUt/view?usp=drivesdk"}, {"id": "1JtxrTQlDzPFydARPpz9E-ZFyQQPndI7o", "name": "4. BMTCV ĐDV ghi điện 2026.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1JtxrTQlDzPFydARPpz9E-ZFyQQPndI7o/view?usp=drivesdk"}, {"id": "1P5qV1k2xKAyp2a2_48sbrw6JEhikPsw1", "name": "5. BMTCV ĐDV phụ BS làm TT can thiệp DHD SÂ 2026.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1P5qV1k2xKAyp2a2_48sbrw6JEhikPsw1/view?usp=drivesdk"}, {"id": "1RAI_xPHmLutQESTglFoofwXkbsN1CM5o", "name": "7. BMTCV ĐDV trực HC ghi siêu âm 2026.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1RAI_xPHmLutQESTglFoofwXkbsN1CM5o/view?usp=drivesdk"}, {"id": "1zUZkwf96ouE3ErqVAO_P1o56BKynFXov", "name": "8. BMTCV KTY chụp X-quang 2026.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1zUZkwf96ouE3ErqVAO_P1o56BKynFXov/view?usp=drivesdk"}, {"id": "1rT4zAtAOYdxk9sKNYpZhPggX7nUycNfK", "name": "9. BMTCV KTY chụp CLVT 2026.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1rT4zAtAOYdxk9sKNYpZhPggX7nUycNfK/view?usp=drivesdk"}, {"id": "1gjWG3b-YgFX1e1Z81rO67yOBxKweO1fD", "name": "10.1 MNTCV KTY thương trực 2026 cập nhật MRI.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1gjWG3b-YgFX1e1Z81rO67yOBxKweO1fD/view?usp=drivesdk"}]}, {"id": "1GfWjZygR6Pzi5oDHOeQPz4J4m4B44pZd", "name": "3. Quy trình kỹ thuật CĐHA", "url": "https://drive.google.com/drive/folders/1GfWjZygR6Pzi5oDHOeQPz4J4m4B44pZd", "files": [{"id": "1gpXNKvvLC3xw6jayjn0SCHL9xZbXvOTJ", "name": "1. QTKT Siêu âm.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1gpXNKvvLC3xw6jayjn0SCHL9xZbXvOTJ/view?usp=drivesdk"}, {"id": "1GEnYUq22dKJUnT9gC1J3wzDSzVU6DGik", "name": "2 QTKT XQ.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1GEnYUq22dKJUnT9gC1J3wzDSzVU6DGik/view?usp=drivesdk"}, {"id": "1O2QhzKBerlBP_eRz3llBorNUbvxB_hwi", "name": "3. QTKT CLVT.pdf", "subPath": "", "type": "PDF", "updated": "25/11/2026", "url": "https://drive.google.com/file/d/1O2QhzKBerlBP_eRz3llBorNUbvxB_hwi/view?usp=drivesdk"}, {"id": "1BwvtuklJF1DBADOC1qg1p_bjACCVtEnv", "name": "4. QTKT MRI.pdf", "subPath": "", "type": "PDF", "updated": "25/11/2026", "url": "https://drive.google.com/file/d/1BwvtuklJF1DBADOC1qg1p_bjACCVtEnv/view?usp=drivesdk"}]}, {"id": "1POICA6mWLfX82ejEUgp7b5u7LqG9Ky25", "name": "4 Bảng kiểm quy trình kỹ thuật chuyên môn CĐHA", "url": "https://drive.google.com/drive/folders/1POICA6mWLfX82ejEUgp7b5u7LqG9Ky25", "files": [{"id": "1nPrL7nFOITImMLDtH1go8sEFOoykJBGI", "name": "Bảng kiểm Quy trình kỹ thuật chụp CLVT.rtf", "subPath": "", "type": "Word", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1nPrL7nFOITImMLDtH1go8sEFOoykJBGI/view?usp=drivesdk"}, {"id": "1H78b3wBfEsTGsJw8_bxP3G53WfrWg3Xt", "name": "Bảng kiểm Quy trình kỹ thuật chụp MRI.docx", "subPath": "", "type": "Word", "updated": "02/12/2026", "url": "https://docs.google.com/document/d/1H78b3wBfEsTGsJw8_bxP3G53WfrWg3Xt/edit?usp=drivesdk&ouid=103877241147958692982&rtpof=true&sd=true"}, {"id": "1am8v6PEOoTfB8W03_C96ImEXvMPlXbLl", "name": "Bảng kiểm Quy trình kỹ thuật chụp Xquang.rtf", "subPath": "", "type": "Word", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1am8v6PEOoTfB8W03_C96ImEXvMPlXbLl/view?usp=drivesdk"}, {"id": "1Y-4pZ5WJXopeD7q6S5egkjGUOV4_ohBZ", "name": "Bảng kiểm Quy trình kỹ thuật ghi siêu âm.rtf", "subPath": "", "type": "Word", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1Y-4pZ5WJXopeD7q6S5egkjGUOV4_ohBZ/view?usp=drivesdk"}, {"id": "1Z8GHZ5FQLdsCx2lQYcq-ummHdtK2jpv5", "name": "Bảng kiểm Quy trình kỹ thuật làm điện tim.rtf", "subPath": "", "type": "Word", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1Z8GHZ5FQLdsCx2lQYcq-ummHdtK2jpv5/view?usp=drivesdk"}]}, {"id": "1ikN9ccUTveSvmJawlzoxhFYowQIcrbyS", "name": "5 Quy trình vận hành, sử dụng máy", "url": "https://drive.google.com/drive/folders/1ikN9ccUTveSvmJawlzoxhFYowQIcrbyS", "files": [{"id": "1F762dA87m6YKH_UeakK_e5TO-0zXRIJP", "name": "Quy trình sử dụng máy chung TBYT.pdf", "subPath": "", "type": "PDF", "updated": "06/05/2026", "url": "https://drive.google.com/file/d/1F762dA87m6YKH_UeakK_e5TO-0zXRIJP/view?usp=drivesdk"}, {"id": "1tLxJNbXJGq85xBmEk_wtPdm7XE7hcZ4u", "name": "Quy trình Vận hành, sử dụng máy chụp CLVT.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1tLxJNbXJGq85xBmEk_wtPdm7XE7hcZ4u/view?usp=drivesdk"}, {"id": "1rfAwiln-8BWypgRzIU18az1G2B-yNoBo", "name": "Quy trình Vận hành, sử dụng máy chụp X-quang.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1rfAwiln-8BWypgRzIU18az1G2B-yNoBo/view?usp=drivesdk"}, {"id": "119DoXqVJxpAbHLICLVupVAfLN6H3o875", "name": "Quy trình vận hành, sử dụng máy Cộng hưởng từ.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/119DoXqVJxpAbHLICLVupVAfLN6H3o875/view?usp=drivesdk"}, {"id": "1s5F3uJNAi6Sd0nD9CzXm0C8lCbdoki0u", "name": "Quy trình Vận hành, sử dụng máy điện tim.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1s5F3uJNAi6Sd0nD9CzXm0C8lCbdoki0u/view?usp=drivesdk"}, {"id": "1qaV88stWRJDyKQDH2M-DG7f_H4yUKkyE", "name": "Quy trìnhVận hành, sử dụng máy siêu âm.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1qaV88stWRJDyKQDH2M-DG7f_H4yUKkyE/view?usp=drivesdk"}]}, {"id": "1AUQfuI83gPsr7Eu5NbmfuzxJH2TtJuUY", "name": "6. An toàn NB, bảng kiểm an toàn CĐHA", "url": "https://drive.google.com/drive/folders/1AUQfuI83gPsr7Eu5NbmfuzxJH2TtJuUY", "files": [{"id": "1vYzANbB_sE1BkaL0QjYcuIe6EkyiLu9S", "name": "Bảng kiểm an toàn tiêm thuốc cản quang-đối quang.docx", "subPath": "", "type": "Word", "updated": "19/11/2026", "url": "https://docs.google.com/document/d/1vYzANbB_sE1BkaL0QjYcuIe6EkyiLu9S/edit?usp=drivesdk&ouid=103877241147958692982&rtpof=true&sd=true"}, {"id": "1_MEEvOEetC4xOg8C--mDvyzWcMs7TeeO", "name": "Mẫu CD-05. Bảng kiểm an toàn Điện quang.docx", "subPath": "", "type": "Word", "updated": "22/09/2026", "url": "https://docs.google.com/document/d/1_MEEvOEetC4xOg8C--mDvyzWcMs7TeeO/edit?usp=drivesdk&ouid=103877241147958692982&rtpof=true&sd=true"}]}, {"id": "1IwnzTe1QkDIXGYS-D2ioqus4J8pPX8gS", "name": "7. Truyền thông GĐSK của cán bộ khoa CĐHA với người bệnh", "url": "https://drive.google.com/drive/folders/1IwnzTe1QkDIXGYS-D2ioqus4J8pPX8gS", "files": [{"id": "1EWMfh5AOT51HjMFviSx5Ft1SdTnfmj9C", "name": "Tóm tắt truyền thông- GĐSK.png", "subPath": "", "type": "Ảnh", "updated": "04/12/2026", "url": "https://drive.google.com/file/d/1EWMfh5AOT51HjMFviSx5Ft1SdTnfmj9C/view?usp=drivesdk"}, {"id": "1uE3fgO2XuHtMqHr-LqOVvkeAJjp7MV9Z", "name": "Truyền thông ATBX tại BVĐK Vân Đình.pdf", "subPath": "", "type": "PDF", "updated": "05/11/2025", "url": "https://drive.google.com/file/d/1uE3fgO2XuHtMqHr-LqOVvkeAJjp7MV9Z/view?usp=drivesdk"}, {"id": "1Cth9oXKKyqvkhcXxOybC88fDcpwuziYg", "name": "Truyền thông giáo dục sức khỏe với NB- CĐHA 2026.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1Cth9oXKKyqvkhcXxOybC88fDcpwuziYg/view?usp=drivesdk"}, {"id": "1bl5Gf52Z55Ab2bbbtQGZqd9K6CdoPVAq", "name": "Truyền thông trước khi chụp CLVT.pdf", "subPath": "", "type": "PDF", "updated": "09/09/2026", "url": "https://drive.google.com/file/d/1bl5Gf52Z55Ab2bbbtQGZqd9K6CdoPVAq/view?usp=drivesdk"}, {"id": "1Sy2zuaVC_R2kPIRCsQng-1BQf1akv8oq", "name": "Truyền thông trước khi chụp MRI.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1Sy2zuaVC_R2kPIRCsQng-1BQf1akv8oq/view?usp=drivesdk"}, {"id": "1YAbDuZUKjAi3yq9zWao2NZC_koQwN8Kb", "name": "Truyền thông trước khi chụp Xquang.pdf", "subPath": "", "type": "PDF", "updated": "08/09/2026", "url": "https://drive.google.com/file/d/1YAbDuZUKjAi3yq9zWao2NZC_koQwN8Kb/view?usp=drivesdk"}, {"id": "1aPcti9lxwoy6LWcCn3eNNk-NuyGDL8H4", "name": "Truyền thông trước khi đo điện tim.pdf", "subPath": "", "type": "PDF", "updated": "04/12/2026", "url": "https://drive.google.com/file/d/1aPcti9lxwoy6LWcCn3eNNk-NuyGDL8H4/view?usp=drivesdk"}, {"id": "1qyO3bSiHnEkXPZrqULhGF3EcbWvamXY2", "name": "Truyền thông trước khi siêu âm.pdf", "subPath": "", "type": "PDF", "updated": "04/12/2026", "url": "https://drive.google.com/file/d/1qyO3bSiHnEkXPZrqULhGF3EcbWvamXY2/view?usp=drivesdk"}]}, {"id": "1PBU8FYMfSpO11BEuNw8MYnV0FDrBKFr8", "name": "8. Thông tư, quy định, KSNK", "url": "https://drive.google.com/drive/folders/1PBU8FYMfSpO11BEuNw8MYnV0FDrBKFr8", "files": [{"id": "1EQfU09RKYDPTa5OnVyObPEYwWerGcWbG", "name": "File tổng hợp tài liệu ôn tập công tác điều dưỡng 2026.pdf", "subPath": "", "type": "PDF", "updated": "02/12/2026", "url": "https://drive.google.com/file/d/1EQfU09RKYDPTa5OnVyObPEYwWerGcWbG/view?usp=drivesdk"}, {"id": "1c6aGMbVJhOMQWshPvkOTF1ojdPOd_mxh", "name": "hướng dẫn sắp xếp xe tiêm.2023.pdf", "subPath": "", "type": "PDF", "updated": "08/10/2025", "url": "https://drive.google.com/file/d/1c6aGMbVJhOMQWshPvkOTF1ojdPOd_mxh/view?usp=drivesdk"}, {"id": "1yxn-5pm8Mvm1YCXF6wY6DpHVstT8wu8V", "name": "Nhiệm vụ, tiêu chuẩn, chức danh ĐDV KTV NHS Thông tư 02_2025_TT-BYT_.pdf", "subPath": "", "type": "PDF", "updated": "03/12/2026", "url": "https://drive.google.com/file/d/1yxn-5pm8Mvm1YCXF6wY6DpHVstT8wu8V/view?usp=drivesdk"}, {"id": "1a4KpD_mAN66qat9yPH3L9av58XZUcLEZ", "name": "Nội dung 5S.pdf", "subPath": "", "type": "PDF", "updated": "12/11/2025", "url": "https://drive.google.com/file/d/1a4KpD_mAN66qat9yPH3L9av58XZUcLEZ/view?usp=drivesdk"}, {"id": "1ByTn91vU9St0QyEfBw_G8NajyRl2EoOb", "name": "Quy định hoạt động điều dưỡng Thông tư 31_2021_TT-BYT_.pdf", "subPath": "", "type": "PDF", "updated": "03/12/2026", "url": "https://drive.google.com/file/d/1ByTn91vU9St0QyEfBw_G8NajyRl2EoOb/view?usp=drivesdk"}, {"id": "1fuNqN_oBPoBDO0em9kuHNSbftNKkJ19P", "name": "Xử lý phản vệ TT 51-2017-TT-BYT.pdf", "subPath": "", "type": "PDF", "updated": "24/07/2026", "url": "https://drive.google.com/file/d/1fuNqN_oBPoBDO0em9kuHNSbftNKkJ19P/view?usp=drivesdk"}]}, {"id": "1VLO-aU6-TrPJYtkVzEYw6QCiOuDP22uN", "name": "8.1 Phản vệ, nhận biết, xử", "url": "https://drive.google.com/drive/folders/1VLO-aU6-TrPJYtkVzEYw6QCiOuDP22uN", "files": [{"id": "1nUK38_vB5QKs1OiJsBb0qVasY8Xu9D5s", "name": "Bộ thẻ học nhanh xử trí phản vệ.pdf", "subPath": "", "type": "PDF", "updated": "11/12/2026", "url": "https://drive.google.com/file/d/1nUK38_vB5QKs1OiJsBb0qVasY8Xu9D5s/view?usp=drivesdk"}]}, {"id": "1HyslU1xsRj2HOUuDgPbIMo1OIH9KKHaj", "name": "9. Đào tạo, hướng dẫn học viên, sinh viên thực tập", "url": "https://drive.google.com/drive/folders/1HyslU1xsRj2HOUuDgPbIMo1OIH9KKHaj", "files": [{"id": "18rKsocnAsmcZe15LkhAcVWwNkS-C61Rs", "name": "2423. ban hành các quy trình tiếp nhận quản lý sinh viên_0001_0001_1.pdf", "subPath": "", "type": "PDF", "updated": "26/08/2026", "url": "https://drive.google.com/file/d/18rKsocnAsmcZe15LkhAcVWwNkS-C61Rs/view?usp=drivesdk"}, {"id": "1jNkvzKjcyXTMfoqmyc7Ci2sJYUsEpSe0", "name": "Chương trình  thực hành kỹ thuật hình ảnh y học.pdf", "subPath": "", "type": "PDF", "updated": "05/04/2024", "url": "https://drive.google.com/file/d/1jNkvzKjcyXTMfoqmyc7Ci2sJYUsEpSe0/view?usp=drivesdk"}, {"id": "1CQdpUQkAozCS71hkN8jefCbqsgcP_E7T", "name": "ĐẠT.CĐHA Bài giảng Kỹ thuật chụp XQ, CLVT, CHT.pdf", "subPath": "", "type": "PDF", "updated": "23/01/2026", "url": "https://drive.google.com/file/d/1CQdpUQkAozCS71hkN8jefCbqsgcP_E7T/view?usp=drivesdk"}, {"id": "1Ma7YjLG-wx_nc4ttQmjbyB1KEKWOEWEw", "name": "QĐ Bệnh viện Vân Đình đủ điều kiện cơ sở đào tạo thực hành.pdf", "subPath": "", "type": "PDF", "updated": "23/01/2026", "url": "https://drive.google.com/file/d/1Ma7YjLG-wx_nc4ttQmjbyB1KEKWOEWEw/view?usp=drivesdk"}]}], "totalFiles": 45, "syncedAt": "17:17 12/12/2026"};
+
+    // Bộ từ đồng nghĩa chuyên ngành CĐHA giúp tìm kiếm linh hoạt hơn
+    const SYNONYM_GROUPS = [
+      ['mri', 'cht', 'cong huong tu'],
+      ['clvt', 'ct', 'cat lop vi tinh'],
+      ['xq', 'x-quang', 'xquang', 'x quang'],
+      ['sieu am', 'sa', 'sieuam'],
+      ['dien tim', 'ecg', 'dien tam do', 'ghi dien'],
+      ['ktv', 'kty', 'ky thuat vien', 'ky thuat y'],
+      ['ddv', 'dieu duong', 'dieu duong vien'],
+      ['bmtcv', 'mntcv', 'mo ta cong viec', 'ban mo ta'],
+      ['qtkt', 'quy trinh ky thuat'],
+      ['phan ve', 'soc phan ve', 'cap cuu', 'tt 51', '51-2017'],
+      ['atbx', 'an toan buc xa', 'buc xa'],
+      ['gdsk', 'giao duc suc khoe', 'truyen thong'],
+      ['ksnk', 'kiem soat nhiem khuan', '5s'],
+      ['can quang', 'doi quang', 'thuoc can quang', 'tiem thuoc']
+    ];
 
     const state = {
       sections: [],
       totalFiles: 0,
+      syncedAt: '',
+      rootUrl: 'https://drive.google.com/drive/folders/16dSay2RAPwQZD9zXGTl2rST6FIx7nt1i',
       selectedSectionId: 'all',
-      search: ''
+      selectedType: 'all',
+      search: '',
+      activeQuickTag: '',
+      quickFilterMode: '', // '', 'anaphylaxis', 'safety', 'pinned'
+      sortBy: 'section',   // 'section', 'newest', 'name'
+      collapsedIds: new Set(),
+      pinnedIds: loadPinnedIds(),
+      latestTimestamp: 0,
+      currentPreviewUrl: ''
     };
 
+    // ================= TIỆN ÍCH CHUẨN HÓA TIẾNG VIỆT =================
     function normalize(s) {
-      return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return String(s || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .trim();
     }
 
     function esc(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function badgeStyle(type) {
-      if (type === 'PDF') return 'bg-rose-50 text-rose-700 border-rose-200';
-      if (type === 'Word') return 'bg-blue-50 text-blue-700 border-blue-200';
-      if (type === 'Excel') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-      return 'bg-slate-100 text-slate-700 border-slate-200';
+    function escapeRegex(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
+    function loadPinnedIds() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(PINNED_STORAGE_KEY) || '[]');
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function savePinnedIds() {
+      try {
+        localStorage.setItem(PINNED_STORAGE_KEY, JSON.stringify([...state.pinnedIds]));
+      } catch (e) {}
+    }
+
+    function getDocKey(f) {
+      return f.id || f.url || f.name;
+    }
+
+    function parseDateVN(str) {
+      const m = String(str || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (!m) return 0;
+      return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
+    }
+
+    function parseSectionMeta(rawName) {
+      const clean = String(rawName || '').trim().replace(/\s+/g, ' ');
+      const match = clean.match(/^(\d+(?:\.\d+)?)\.?\s+(.+)$/);
+      const isSafety = /phan ve|an toan|cap cuu/.test(normalize(clean));
+      if (match) {
+        return { code: match[1], title: match[2].trim(), full: clean, isSafety };
+      }
+      return { code: '•', title: clean, full: clean, isSafety };
+    }
+
+    function formatFileTitle(rawName) {
+      return String(rawName || '')
+        .replace(/\.(pdf|docx?|rtf|xlsx?|pptx?|png|jpe?g|webp)$/i, '')
+        .replace(/Quy trìnhVận/g, 'Quy trình Vận')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
+    function getFileFormat(f) {
+      const nameLower = String(f.name || '').toLowerCase();
+      if (nameLower.endsWith('.rtf')) return { label: 'RTF', group: 'Word', cls: 'badge-word' };
+      if (f.type === 'PDF' || nameLower.endsWith('.pdf')) return { label: 'PDF', group: 'PDF', cls: 'badge-pdf' };
+      if (f.type === 'Word' || nameLower.endsWith('.docx') || nameLower.endsWith('.doc')) return { label: 'Word', group: 'Word', cls: 'badge-word' };
+      if (f.type === 'Excel' || nameLower.endsWith('.xlsx') || nameLower.endsWith('.xls')) return { label: 'Excel', group: 'Excel', cls: 'badge-excel' };
+      if (f.type === 'Ảnh' || /\.(png|jpe?g|webp|gif)$/.test(nameLower)) return { label: 'Ảnh', group: 'Ảnh', cls: 'badge-img' };
+      return { label: f.type || 'Tệp', group: 'Khác', cls: 'badge-other' };
+    }
+
+    function getPreviewUrl(f) {
+      const url = String(f.url || '');
+      const docMatch = url.match(/docs\.google\.com\/document\/d\/([^/?#]+)/);
+      if (docMatch) return `https://docs.google.com/document/d/${docMatch[1]}/preview`;
+      const sheetMatch = url.match(/docs\.google\.com\/spreadsheets\/d\/([^/?#]+)/);
+      if (sheetMatch) return `https://docs.google.com/spreadsheets/d/${sheetMatch[1]}/preview`;
+      const fileMatch = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/);
+      if (fileMatch) return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+      if (f.id) return `https://drive.google.com/file/d/${f.id}/preview`;
+      return url;
+    }
+
+    // Kiểm tra 1 từ/cụm từ có khớp text (có hỗ trợ đồng nghĩa & ranh giới từ cho mã ngắn)
+    function termMatchesText(normText, normTerm) {
+      if (!normTerm) return true;
+      const candidates = new Set([normTerm]);
+      SYNONYM_GROUPS.forEach(group => {
+        if (group.some(g => g === normTerm || normTerm.includes(g))) {
+          group.forEach(g => candidates.add(g));
+        }
+      });
+
+      for (const cand of candidates) {
+        if (cand.length <= 2) {
+          const re = new RegExp(`(^|[^a-z0-9])${escapeRegex(cand)}($|[^a-z0-9])`);
+          if (re.test(normText)) return true;
+        } else {
+          if (normText.includes(cand)) return true;
+        }
+      }
+      return false;
+    }
+
+    function matchesSearchQuery(itemNormText, rawQuery) {
+      const q = normalize(rawQuery);
+      if (!q) return true;
+
+      // Nếu cả cụm khớp trực tiếp hoặc đồng nghĩa cụm
+      if (termMatchesText(itemNormText, q)) return true;
+
+      // Ngược lại tách từng từ (AND)
+      const tokens = q.split(' ').filter(Boolean);
+      return tokens.every(tok => termMatchesText(itemNormText, tok));
+    }
+
+    function isAnaphylaxisDoc(f, secName) {
+      const txt = normalize(`${f.name} ${secName}`);
+      return txt.includes('phan ve') || txt.includes('51-2017') || txt.includes('tt 51');
+    }
+
+    function isSafetyDoc(f, secName) {
+      const txt = normalize(`${f.name} ${secName}`);
+      return txt.includes('an toan') || txt.includes('can quang') || txt.includes('doi quang') || txt.includes('atbx');
+    }
+
+    function isRecentDoc(f) {
+      const ts = parseDateVN(f.updated);
+      if (!ts || !state.latestTimestamp) return false;
+      const diffDays = (state.latestTimestamp - ts) / (1000 * 60 * 60 * 24);
+      return diffDays >= 0 && diffDays <= 10;
+    }
+
+    // Highlight từ khóa trên tiêu đề (không làm vỡ dấu tiếng Việt)
+    function highlightTitle(displayText, query) {
+      const qNorm = normalize(query);
+      if (!qNorm || qNorm.length < 2) return esc(displayText);
+
+      // Tạo bản đồ vị trí từ chuỗi không dấu về chuỗi gốc
+      const chars = [...displayText];
+      const normChars = [];
+      const idxMap = [];
+      chars.forEach((ch, idx) => {
+        const n = normalize(ch);
+        if (!n) {
+          normChars.push(' ');
+          idxMap.push(idx);
+        } else {
+          for (const nc of n) {
+            normChars.push(nc);
+            idxMap.push(idx);
+          }
+        }
+      });
+      const normStr = normChars.join('');
+
+      const terms = new Set(qNorm.split(' ').filter(t => t.length >= 2));
+      SYNONYM_GROUPS.forEach(group => {
+        if (group.some(g => g === qNorm || terms.has(g))) {
+          group.forEach(g => { if (g.length >= 2) terms.add(g); });
+        }
+      });
+
+      const marks = new Array(chars.length).fill(false);
+      terms.forEach(term => {
+        let start = 0;
+        while (start < normStr.length) {
+          const pos = normStr.indexOf(term, start);
+          if (pos === -1) break;
+          if (term.length <= 2) {
+            const before = pos === 0 ? ' ' : normStr[pos - 1];
+            const after = pos + term.length >= normStr.length ? ' ' : normStr[pos + term.length];
+            if (/[a-z0-9]/.test(before) || /[a-z0-9]/.test(after)) {
+              start = pos + 1;
+              continue;
+            }
+          }
+          for (let k = pos; k < pos + term.length; k++) {
+            const origIdx = idxMap[k];
+            if (origIdx !== undefined) marks[origIdx] = true;
+          }
+          start = pos + term.length;
+        }
+      });
+
+      let out = '';
+      let inMark = false;
+      for (let i = 0; i < chars.length; i++) {
+        if (marks[i] && !inMark) { out += '<mark class="hl">'; inMark = true; }
+        if (!marks[i] && inMark) { out += '</mark>'; inMark = false; }
+        out += esc(chars[i]);
+      }
+      if (inMark) out += '</mark>';
+      return out;
+    }
+
+    // ================= TOAST & CLIPBOARD =================
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
-    function applyData(res) {
+    async function copyText(text, successMsg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Không thể sao chép tự động, vui lòng mở tài liệu để lấy link');
+      }
+    }
+
+    // ================= ĐỒNG BỘ GOOGLE DRIVE =================
+    function applyData(res, isFallback) {
       document.getElementById('loadingBox').classList.add('hidden');
-      document.getElementById('errorBox').classList.add('hidden');
       document.getElementById('appBody').classList.remove('hidden');
 
-      state.sections = res.sections || [];
-      state.totalFiles = res.totalFiles || 0;
-      document.getElementById('statsText').textContent = `${state.sections.length} chuyên mục • ${state.totalFiles} tài liệu`;
-      document.getElementById('syncedText').textContent = res.syncedAt ? `(${res.syncedAt})` : '';
-      if (res.rootUrl) document.getElementById('rootFolderLink').href = res.rootUrl;
+      state.sections = Array.isArray(res.sections) ? res.sections : [];
+      state.totalFiles = res.totalFiles || state.sections.reduce((acc, s) => acc + (s.files ? s.files.length : 0), 0);
+      state.syncedAt = res.syncedAt || '';
+      if (res.rootUrl) {
+        state.rootUrl = res.rootUrl;
+        document.getElementById('rootFolderLink').href = res.rootUrl;
+        document.getElementById('sidebarRootDrive').href = res.rootUrl;
+      }
+
+      // Tính mốc ngày cập nhật mới nhất trong kho tài liệu
+      let maxTs = 0;
+      state.sections.forEach(s => {
+        (s.files || []).forEach(f => {
+          const ts = parseDateVN(f.updated);
+          if (ts > maxTs) maxTs = ts;
+        });
+      });
+      state.latestTimestamp = maxTs;
+
+      document.getElementById('heroStats').textContent = `${state.sections.length} chuyên mục • ${state.totalFiles} tài liệu`;
+      document.getElementById('heroSynced').textContent = state.syncedAt ? `Cập nhật Drive: ${state.syncedAt}` : '';
+
+      const notice = document.getElementById('syncNotice');
+      if (isFallback && !PREVIEW_MODE) {
+        notice.classList.remove('hidden');
+      } else {
+        notice.classList.add('hidden');
+      }
+
       render();
     }
 
     async function fetchFromDrive(forceRefresh) {
+      if (PREVIEW_MODE) {
+        if (forceRefresh) showToast('Bản xem trước đang hiển thị 45 tài liệu thực tế của khoa');
+        return;
+      }
+
+      const btn = document.getElementById('refreshBtn');
       const icon = document.getElementById('refreshIcon');
-      if (icon) icon.classList.add('animate-spin');
+      if (btn) btn.disabled = true;
+      if (icon) icon.classList.add('spinning');
 
       try {
         const url = forceRefresh ? `${API_URL}?refresh=1&t=${Date.now()}` : API_URL;
-        // credentials: 'omit' đảm bảo Safari/Chrome không gửi cookie đa tài khoản Google -> miễn nhiễm lỗi 100%
         const response = await fetch(url, {
           method: 'GET',
           redirect: 'follow',
@@ -165,162 +2470,612 @@
         });
 
         if (!response.ok) {
-          throw new Error('Máy chủ Google trả về mã lỗi ' + response.status);
+          throw new Error('Mã lỗi ' + response.status);
         }
 
         const res = await response.json();
-        if (!res || !res.ok) {
-          throw new Error((res && res.error) || 'Dữ liệu trả về chưa đúng định dạng JSON.');
+        if (!res || !res.ok || !Array.isArray(res.sections)) {
+          throw new Error((res && res.error) || 'Dữ liệu JSON không hợp lệ');
         }
 
         try {
           localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(res));
         } catch (e) {}
 
-        applyData(res);
-        if (forceRefresh) showToast('Đã cập nhật dữ liệu mới nhất từ Drive');
+        applyData(res, false);
+        if (forceRefresh) showToast('Đã đồng bộ dữ liệu mới nhất từ Google Drive');
       } catch (err) {
-        if (state.sections.length === 0) {
-          document.getElementById('loadingBox').classList.add('hidden');
-          document.getElementById('errorMsg').textContent =
-            'Chưa tải được dữ liệu JSON từ Apps Script (' + (err.message || err) + '). Hãy kiểm tra bạn đã cập nhật Code.gs bản JSON API và bấm Triển khai -> Phiên bản mới chưa.';
-          document.getElementById('errorBox').classList.remove('hidden');
+        if (state.sections.length === 0 && FALLBACK_DATA && FALLBACK_DATA.ok) {
+          applyData(FALLBACK_DATA, true);
         } else if (forceRefresh) {
-          showToast('Không thể làm mới lúc này, đang dùng dữ liệu đã lưu');
+          showToast('Tạm chưa kết nối được Drive, đang hiển thị bản đã lưu');
         }
       } finally {
-        if (icon) icon.classList.remove('animate-spin');
+        if (btn) btn.disabled = false;
+        if (icon) icon.classList.remove('spinning');
       }
     }
 
-    function render() {
-      const pills = document.getElementById('sectionPills');
-      const allActive = state.selectedSectionId === 'all';
-      let pillHtml = `<button type="button" data-sec="all" class="sec-pill px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${allActive ? 'bg-sky-700 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">Tất cả (${state.totalFiles})</button>`;
+    // ================= RENDER GIAO DIỆN =================
+    function computeCounts() {
+      let anaphylaxis = 0;
+      let safety = 0;
+      const typeCounts = { all: 0, PDF: 0, Word: 0, Ảnh: 0 };
+      const allKeys = new Set();
 
       state.sections.forEach(sec => {
-        const active = state.selectedSectionId === sec.id;
-        pillHtml += `<button type="button" data-sec="${esc(sec.id)}" class="sec-pill px-3 py-1.5 rounded-lg text-xs font-medium border transition ${active ? 'bg-sky-700 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${esc(sec.name)} (${sec.files.length})</button>`;
+        (sec.files || []).forEach(f => {
+          typeCounts.all++;
+          allKeys.add(getDocKey(f));
+          const fmt = getFileFormat(f);
+          if (fmt.group === 'PDF') typeCounts.PDF++;
+          else if (fmt.group === 'Word') typeCounts.Word++;
+          else if (fmt.group === 'Ảnh') typeCounts.Ảnh++;
+
+          if (isAnaphylaxisDoc(f, sec.name)) anaphylaxis++;
+          if (isSafetyDoc(f, sec.name)) safety++;
+        });
       });
-      pills.innerHTML = pillHtml;
 
-      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
+      let pinnedValid = 0;
+      state.pinnedIds.forEach(k => { if (allKeys.has(k)) pinnedValid++; });
 
-      const q = normalize(state.search.trim());
+      return { anaphylaxis, safety, pinnedValid, typeCounts };
+    }
+
+    function renderCategoryLists(typeCounts) {
+      const activeId = state.selectedSectionId;
+      let navHtml = `
+        <button type="button" class="nav-item ${activeId === 'all' && !state.quickFilterMode ? 'active' : ''}" data-sec="all">
+          <span class="nav-item-left">
+            <span class="nav-num">★</span>
+            <span>Tất cả tài liệu</span>
+          </span>
+          <span class="nav-count">${state.totalFiles}</span>
+        </button>
+      `;
+
+      let activeSectionLabel = 'Tất cả';
+
+      state.sections.forEach(sec => {
+        const meta = parseSectionMeta(sec.name);
+        const isActive = activeId === sec.id && !state.quickFilterMode;
+        if (isActive) activeSectionLabel = `${meta.code}. ${meta.title}`;
+
+        navHtml += `
+          <button type="button" class="nav-item ${isActive ? 'active' : ''}" data-sec="${esc(sec.id)}">
+            <span class="nav-item-left">
+              <span class="nav-num ${meta.isSafety ? 'is-safety' : ''}">${esc(meta.code)}</span>
+              <span>${esc(meta.title)}</span>
+            </span>
+            <span class="nav-count">${(sec.files || []).length}</span>
+          </button>
+        `;
+      });
+
+      document.getElementById('desktopCategoryNav').innerHTML = navHtml;
+      document.getElementById('mobileCategoryNav').innerHTML = navHtml;
+
+      const labelEl = document.getElementById('mobileCatLabel');
+      if (state.quickFilterMode === 'anaphylaxis') labelEl.textContent = 'Đang xem: Xử trí Phản vệ';
+      else if (state.quickFilterMode === 'safety') labelEl.textContent = 'Đang xem: An toàn NB';
+      else if (state.quickFilterMode === 'pinned') labelEl.textContent = 'Đang xem: Tài liệu đã ghim';
+      else labelEl.textContent = `Chuyên mục: ${activeSectionLabel}`;
+
+      const types = [
+        { key: 'all', label: 'Tất cả', count: typeCounts.all },
+        { key: 'PDF', label: 'PDF', count: typeCounts.PDF },
+        { key: 'Word', label: 'Word / RTF', count: typeCounts.Word },
+        { key: 'Ảnh', label: 'Ảnh', count: typeCounts.Ảnh }
+      ];
+
+      const typeHtml = types.map(t => `
+        <button type="button" class="type-pill ${state.selectedType === t.key ? 'active' : ''}" data-type="${t.key}">
+          <span>${t.label}</span>
+          <span style="opacity:0.78;">${t.count}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('desktopTypeFilters').innerHTML = typeHtml;
+      document.getElementById('mobileTypeFilters').innerHTML = typeHtml;
+    }
+
+    function renderDocRow(f, secMeta, showCategoryTag) {
+      const fmt = getFileFormat(f);
+      const displayTitle = formatFileTitle(f.name);
+      const activeQuery = state.search || state.activeQuickTag;
+      const highlighted = highlightTitle(displayTitle, activeQuery);
+      const docKey = getDocKey(f);
+      const isPinned = state.pinnedIds.has(docKey);
+      const isNew = isRecentDoc(f);
+
+      return `
+        <article class="doc-row">
+          <div class="doc-main">
+            <span class="file-badge ${fmt.cls}" title="Định dạng ${esc(fmt.label)}">${esc(fmt.label)}</span>
+            <div class="doc-info">
+              <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" class="doc-title-link" title="${esc(f.name)}">${highlighted}</a>
+              <div class="doc-meta">
+                ${f.updated ? `<span>Cập nhật ${esc(f.updated)}</span>` : ''}
+                ${isNew ? `<span class="doc-new-pill">Mới</span>` : ''}
+                ${showCategoryTag ? `<span class="doc-cat-chip">${esc(secMeta.code)}. ${esc(secMeta.title)}</span>` : ''}
+                ${f.subPath ? `<span class="doc-cat-chip">📁 ${esc(f.subPath)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-actions">
+            <button type="button" class="icon-btn ${isPinned ? 'pinned' : ''}" data-action="pin" data-key="${esc(docKey)}" title="${isPinned ? 'Bỏ ghim tài liệu này' : 'Ghim tài liệu hay dùng'}" aria-label="${isPinned ? 'Bỏ ghim' : 'Ghim tài liệu'}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="${isPinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-action="copy" data-url="${esc(f.url)}" title="Sao chép đường link để gửi qua Zalo" aria-label="Sao chép đường link tài liệu">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </button>
+            <button type="button" class="btn-preview" data-action="preview" data-key="${esc(docKey)}" title="Xem nhanh ngay trên trang">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Xem</span>
+            </button>
+            <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" class="btn-open" title="Mở trực tiếp trên Google Drive">
+              <span>Mở</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const counts = computeCounts();
+      document.getElementById('countAnaphylaxis').textContent = counts.anaphylaxis;
+      document.getElementById('countSafety').textContent = counts.safety;
+      document.getElementById('countPinned').textContent = counts.pinnedValid;
+      document.getElementById('pinnedHint').textContent = counts.pinnedValid > 0
+        ? `Bạn đang ghim ${counts.pinnedValid} tài liệu cá nhân`
+        : 'Bấm ★ cạnh tài liệu hay dùng để lưu';
+
+      // Cập nhật trạng thái active cho 3 thẻ truy cập nhanh
+      document.getElementById('shortcutAnaphylaxis').classList.toggle('active', state.quickFilterMode === 'anaphylaxis');
+      document.getElementById('shortcutSafety').classList.toggle('active', state.quickFilterMode === 'safety');
+      document.getElementById('shortcutPinned').classList.toggle('active', state.quickFilterMode === 'pinned');
+
+      // Cập nhật nút quick tags
+      document.querySelectorAll('#quickTagsRow .qtag').forEach(btn => {
+        btn.classList.toggle('active', state.activeQuickTag === btn.dataset.tag);
+      });
+
+      // Nút xóa trong ô tìm kiếm
+      const hasSearch = state.search.trim().length > 0;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !hasSearch);
+      document.getElementById('kbdHint').classList.toggle('hidden', hasSearch);
+
+      renderCategoryLists(counts.typeCounts);
+
+      // Lọc tài liệu
+      const effectiveQuery = [state.search.trim(), state.activeQuickTag].filter(Boolean).join(' ');
+      const matchedFlat = [];
       const visibleSections = [];
 
       state.sections.forEach(sec => {
-        if (state.selectedSectionId !== 'all' && sec.id !== state.selectedSectionId) return;
-        const secMatched = q && normalize(sec.name).includes(q);
-        const matchedFiles = sec.files.filter(f => {
-          if (!q || secMatched) return true;
-          return normalize(`${f.name} ${f.subPath} ${f.type}`).includes(q);
+        if (!state.quickFilterMode && state.selectedSectionId !== 'all' && sec.id !== state.selectedSectionId) {
+          return;
+        }
+        const secMeta = parseSectionMeta(sec.name);
+        const matchedFiles = (sec.files || []).filter(f => {
+          const fmt = getFileFormat(f);
+          if (state.selectedType !== 'all' && fmt.group !== state.selectedType) return false;
+          if (state.quickFilterMode === 'anaphylaxis' && !isAnaphylaxisDoc(f, sec.name)) return false;
+          if (state.quickFilterMode === 'safety' && !isSafetyDoc(f, sec.name)) return false;
+          if (state.quickFilterMode === 'pinned' && !state.pinnedIds.has(getDocKey(f))) return false;
+
+          if (effectiveQuery) {
+            const searchable = normalize(`${f.name} ${formatFileTitle(f.name)} ${sec.name} ${f.subPath || ''} ${fmt.label}`);
+            if (!matchesSearchQuery(searchable, effectiveQuery)) return false;
+          }
+          return true;
         });
-        if (matchedFiles.length > 0 || !q) {
-          visibleSections.push({ ...sec, files: matchedFiles });
+
+        if (matchedFiles.length > 0) {
+          visibleSections.push({ sec, secMeta, files: matchedFiles });
+          matchedFiles.forEach(f => matchedFlat.push({ f, sec, secMeta }));
         }
       });
 
+      const isFiltered = Boolean(
+        state.search.trim() ||
+        state.activeQuickTag ||
+        state.quickFilterMode ||
+        state.selectedSectionId !== 'all' ||
+        state.selectedType !== 'all'
+      );
+
+      document.getElementById('clearAllFiltersBtn').classList.toggle('hidden', !isFiltered);
+
+      const countEl = document.getElementById('resultCountText');
+      if (isFiltered) {
+        countEl.innerHTML = `Tìm thấy <strong>${matchedFlat.length}</strong> / ${state.totalFiles} tài liệu`;
+      } else {
+        countEl.innerHTML = `Hiển thị <strong>${state.totalFiles} tài liệu</strong> trong <strong>${state.sections.length} chuyên mục</strong>`;
+      }
+
       const container = document.getElementById('sectionsContainer');
       const emptyBox = document.getElementById('emptyBox');
+      const collapseAllBtn = document.getElementById('toggleCollapseAllBtn');
 
-      if (visibleSections.length === 0) {
+      if (matchedFlat.length === 0) {
         container.innerHTML = '';
         emptyBox.classList.remove('hidden');
-        if (window.lucide) lucide.createIcons();
+        collapseAllBtn.classList.add('hidden');
+        if (state.quickFilterMode === 'pinned') {
+          document.getElementById('emptyTitle').textContent = 'Bạn chưa ghim tài liệu nào';
+          document.getElementById('emptyDesc').textContent = 'Hãy bấm biểu tượng ngôi sao ★ cạnh những quy trình hoặc bảng kiểm bạn hay xem nhất để truy cập nhanh trong 1 chạm.';
+        } else {
+          document.getElementById('emptyTitle').textContent = 'Không tìm thấy tài liệu phù hợp';
+          document.getElementById('emptyDesc').textContent = 'Thử gõ ngắn gọn hơn (VD: MRI, CLVT, X-quang, siêu âm, điện tim, phản vệ) hoặc xóa bộ lọc đang bật.';
+        }
         return;
       }
 
       emptyBox.classList.add('hidden');
-      container.innerHTML = visibleSections.map(sec => {
-        const rows = sec.files.length === 0
-          ? `<div class="px-4 py-4 text-xs text-slate-400 italic">Chưa có tệp nào trong mục này.</div>`
-          : sec.files.map(f => `
-              <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer"
-                 class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-sky-50/70 transition border-t border-slate-100 group">
-                <div class="flex items-start gap-2.5 min-w-0">
-                  <span class="mt-0.5 px-2 py-0.5 rounded-md border text-[11px] font-semibold shrink-0 ${badgeStyle(f.type)}">${esc(f.type)}</span>
-                  <div class="min-w-0">
-                    <div class="text-sm font-medium text-slate-800 group-hover:text-sky-800 break-words leading-snug">${esc(f.name)}</div>
-                    ${f.subPath ? `<div class="text-[11px] text-slate-400 mt-0.5 truncate">📁 ${esc(f.subPath)}</div>` : ''}
+
+      // Chế độ danh sách phẳng khi sắp xếp Mới nhất / A-Z hoặc xem mục Đã ghim
+      if (state.sortBy === 'newest' || state.sortBy === 'name' || state.quickFilterMode === 'pinned') {
+        collapseAllBtn.classList.add('hidden');
+        const sorted = [...matchedFlat];
+        if (state.sortBy === 'newest') {
+          sorted.sort((a, b) => parseDateVN(b.f.updated) - parseDateVN(a.f.updated));
+        } else if (state.sortBy === 'name') {
+          sorted.sort((a, b) => formatFileTitle(a.f.name).localeCompare(formatFileTitle(b.f.name), 'vi'));
+        }
+
+        const headingTitle = state.quickFilterMode === 'pinned'
+          ? 'Tài liệu đã ghim của tôi'
+          : (state.sortBy === 'newest' ? 'Tài liệu mới cập nhật nhất' : 'Danh sách tài liệu theo thứ tự A → Z');
+
+        container.innerHTML = `
+          <section class="section-card">
+            <div class="section-header">
+              <div class="section-header-main" style="cursor:default;">
+                <span class="section-code">≡</span>
+                <div class="section-title-group">
+                  <div class="section-title-row">
+                    <h2 class="section-title">${headingTitle}</h2>
+                    <span class="section-count-badge">${sorted.length} tài liệu</span>
                   </div>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="hidden sm:inline text-[11px] text-slate-400">${esc(f.updated)}</span>
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 group-hover:bg-sky-700 group-hover:text-white text-slate-700 text-xs font-medium transition">
-                    Mở <i data-lucide="external-link" class="w-3 h-3"></i>
-                  </span>
-                </div>
-              </a>
-            `).join('');
-
-        return `
-          <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-            <div class="px-4 py-3 bg-slate-50/90 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2 min-w-0">
-                <i data-lucide="folder-open" class="w-4 h-4 text-sky-700 shrink-0"></i>
-                <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate">${esc(sec.name)}</h2>
-                <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-semibold shrink-0">${sec.files.length}</span>
               </div>
-              <a href="${esc(sec.url)}" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-700 hover:underline font-medium shrink-0">
-                Mở thư mục
-              </a>
             </div>
-            <div>${rows}</div>
+            <div class="doc-list">
+              ${sorted.map(item => renderDocRow(item.f, item.secMeta, true)).join('')}
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      // Chế độ nhóm theo chuyên mục
+      collapseAllBtn.classList.toggle('hidden', visibleSections.length <= 1);
+      const allCollapsed = visibleSections.every(v => state.collapsedIds.has(v.sec.id));
+      document.getElementById('toggleCollapseLabel').textContent = allCollapsed ? 'Mở rộng tất cả' : 'Thu gọn';
+
+      container.innerHTML = visibleSections.map(({ sec, secMeta, files }) => {
+        const isCollapsed = !isFiltered && state.collapsedIds.has(sec.id);
+        return `
+          <section class="section-card ${secMeta.isSafety ? 'is-safety' : ''} ${isCollapsed ? 'collapsed' : ''}" data-section-id="${esc(sec.id)}">
+            <div class="section-header">
+              <button type="button" class="section-header-main" data-action="toggle-section" data-sec="${esc(sec.id)}" aria-expanded="${!isCollapsed}">
+                <span class="section-code">${esc(secMeta.code)}</span>
+                <div class="section-title-group">
+                  <div class="section-title-row">
+                    <h2 class="section-title">${esc(secMeta.title)}</h2>
+                    <span class="section-count-badge">${files.length}</span>
+                    ${secMeta.isSafety ? '<span class="safety-tag">Ưu tiên an toàn</span>' : ''}
+                  </div>
+                </div>
+              </button>
+              <div class="section-actions">
+                <a href="${esc(sec.url)}" target="_blank" rel="noopener noreferrer" class="folder-link" title="Mở thư mục này trên Google Drive">
+                  <span>Drive ↗</span>
+                </a>
+                <button type="button" class="collapse-chevron" data-action="toggle-section" data-sec="${esc(sec.id)}" aria-label="Thu gọn hoặc mở rộng chuyên mục">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="doc-list">
+              ${files.map(f => renderDocRow(f, secMeta, false)).join('')}
+            </div>
           </section>
         `;
       }).join('');
-
-      if (window.lucide) lucide.createIcons();
     }
 
+    // ================= MODAL XEM NHANH & ẢNH TẬP THỂ =================
+    function findDocByKey(key) {
+      for (const sec of state.sections) {
+        for (const f of (sec.files || [])) {
+          if (getDocKey(f) === key) return { f, sec };
+        }
+      }
+      return null;
+    }
+
+    function openPreviewModal(docKey) {
+      const found = findDocByKey(docKey);
+      if (!found) return;
+      const { f, sec } = found;
+      const fmt = getFileFormat(f);
+      state.currentPreviewUrl = f.url;
+
+      document.getElementById('previewModalTitle').textContent = formatFileTitle(f.name);
+      document.getElementById('previewModalSub').textContent = `${fmt.label} • Cập nhật ${f.updated || '—'} • ${sec.name}`;
+      document.getElementById('previewOpenDrive').href = f.url;
+
+      const iframe = document.getElementById('previewIframe');
+      if (PREVIEW_MODE) {
+        iframe.removeAttribute('src');
+        iframe.srcdoc = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f8fafc;color:#0f172a;padding:24px;box-sizing:border-box;}.box{max-width:460px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;text-align:center;box-shadow:0 6px 20px rgba(15,23,42,.06);}h4{margin:0 0 8px;font-size:16px;color:#0b3558;}p{margin:0;font-size:13.5px;line-height:1.6;color:#475569;}</style></head><body><div class="box"><h4>Khung xem nhanh Google Drive</h4><p>Khi đăng file <strong>index.html</strong> lên GitHub Pages, khung này sẽ nhúng trực tiếp nội dung <strong>${esc(fmt.label)}</strong> từ Google Drive để nhân viên đọc ngay trên trang.<br><br>Ở bản xem trước này, bạn hãy bấm nút <strong>Mở Drive ↗</strong> ở góc trên bên phải để mở tài liệu gốc.</p></div></body></html>`;
+      } else {
+        iframe.removeAttribute('srcdoc');
+        iframe.src = getPreviewUrl(f);
+      }
+
+      document.getElementById('previewModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePreviewModal() {
+      document.getElementById('previewModal').classList.add('hidden');
+      const iframe = document.getElementById('previewIframe');
+      iframe.removeAttribute('srcdoc');
+      iframe.src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+
+    function openLightbox() {
+      document.getElementById('lightboxModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function openMobileSheet() {
+      document.getElementById('mobileCatSheet').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileSheet() {
+      document.getElementById('mobileCatSheet').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function resetAllFilters() {
+      state.selectedSectionId = 'all';
+      state.selectedType = 'all';
+      state.search = '';
+      state.activeQuickTag = '';
+      state.quickFilterMode = '';
+      state.sortBy = 'section';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'section';
+      render();
+    }
+
+    // ================= GẮN SỰ KIỆN =================
     function bindEvents() {
-      document.getElementById('sectionPills').addEventListener('click', e => {
-        const btn = e.target.closest('button.sec-pill');
-        if (!btn) return;
-        state.selectedSectionId = btn.dataset.sec;
-        render();
+      // Fallback mượt nếu ảnh tập thể chưa được tải lên cùng thư mục
+      const heroImg = document.getElementById('heroPhoto');
+      heroImg.addEventListener('error', () => {
+        document.getElementById('heroCard').classList.add('no-photo');
       });
 
+      heroImg.addEventListener('click', openLightbox);
+      document.getElementById('openLightboxBtn').addEventListener('click', e => {
+        e.stopPropagation();
+        openLightbox();
+      });
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxModal').addEventListener('click', e => {
+        if (e.target.id === 'lightboxModal') closeLightbox();
+      });
+
+      // Chia sẻ link gọn (loại bỏ tham số ?zarsrc=...)
+      document.getElementById('shareSiteBtn').addEventListener('click', () => {
+        const cleanUrl = window.location.origin && window.location.origin !== 'null'
+          ? `${window.location.origin}${window.location.pathname}`
+          : 'https://tiendatx1pro-spec.github.io/thu-vien-cdha/';
+        copyText(cleanUrl, 'Đã sao chép đường link thư viện — dán vào Zalo để gửi đồng nghiệp!');
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', () => fetchFromDrive(true));
+      document.getElementById('retryInlineBtn').addEventListener('click', () => fetchFromDrive(true));
+
+      // Ô tìm kiếm + phím tắt /
       const searchInput = document.getElementById('searchInput');
       searchInput.addEventListener('input', e => {
         state.search = e.target.value;
+        if (state.quickFilterMode && state.search.trim()) {
+          state.quickFilterMode = '';
+        }
         render();
       });
 
       document.getElementById('clearSearchBtn').addEventListener('click', () => {
         state.search = '';
         searchInput.value = '';
+        searchInput.focus();
         render();
       });
 
-      document.getElementById('resetBtn').addEventListener('click', () => {
-        state.selectedSectionId = 'all';
-        state.search = '';
-        searchInput.value = '';
+      // Thẻ tìm nhanh theo máy / chủ đề
+      document.getElementById('quickTagsRow').addEventListener('click', e => {
+        const btn = e.target.closest('.qtag');
+        if (!btn) return;
+        const tag = btn.dataset.tag;
+        state.quickFilterMode = '';
+        state.activeQuickTag = state.activeQuickTag === tag ? '' : tag;
         render();
       });
 
-      document.getElementById('refreshBtn').addEventListener('click', () => fetchFromDrive(true));
-      document.getElementById('retryBtn').addEventListener('click', () => fetchFromDrive(true));
+      // 3 thẻ truy cập nhanh ưu tiên
+      document.getElementById('shortcutAnaphylaxis').addEventListener('click', () => {
+        state.activeQuickTag = '';
+        state.quickFilterMode = state.quickFilterMode === 'anaphylaxis' ? '' : 'anaphylaxis';
+        render();
+      });
+
+      document.getElementById('shortcutSafety').addEventListener('click', () => {
+        state.activeQuickTag = '';
+        state.quickFilterMode = state.quickFilterMode === 'safety' ? '' : 'safety';
+        render();
+      });
+
+      document.getElementById('shortcutPinned').addEventListener('click', () => {
+        state.activeQuickTag = '';
+        state.quickFilterMode = state.quickFilterMode === 'pinned' ? '' : 'pinned';
+        render();
+      });
+
+      // Chọn chuyên mục & định dạng (Desktop + Mobile Sheet)
+      function handleCatClick(e, closeSheet) {
+        const btn = e.target.closest('.nav-item');
+        if (!btn) return;
+        state.quickFilterMode = '';
+        state.selectedSectionId = btn.dataset.sec;
+        if (closeSheet) closeMobileSheet();
+        render();
+      }
+
+      function handleTypeClick(e) {
+        const btn = e.target.closest('.type-pill');
+        if (!btn) return;
+        state.selectedType = btn.dataset.type;
+        render();
+      }
+
+      document.getElementById('desktopCategoryNav').addEventListener('click', e => handleCatClick(e, false));
+      document.getElementById('mobileCategoryNav').addEventListener('click', e => handleCatClick(e, true));
+      document.getElementById('desktopTypeFilters').addEventListener('click', handleTypeClick);
+      document.getElementById('mobileTypeFilters').addEventListener('click', handleTypeClick);
+
+      document.getElementById('openCatSheetBtn').addEventListener('click', openMobileSheet);
+      document.getElementById('closeCatSheetBtn').addEventListener('click', closeMobileSheet);
+      document.getElementById('mobileCatSheet').addEventListener('click', e => {
+        if (e.target.id === 'mobileCatSheet') closeMobileSheet();
+      });
+
+      // Sắp xếp & Thu gọn tất cả
+      document.getElementById('sortSelect').addEventListener('change', e => {
+        state.sortBy = e.target.value;
+        render();
+      });
+
+      document.getElementById('toggleCollapseAllBtn').addEventListener('click', () => {
+        const allIds = state.sections.map(s => s.id);
+        const allCollapsed = allIds.every(id => state.collapsedIds.has(id));
+        if (allCollapsed) state.collapsedIds.clear();
+        else allIds.forEach(id => state.collapsedIds.add(id));
+        render();
+      });
+
+      document.getElementById('clearAllFiltersBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('resetBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('brandHome').addEventListener('click', e => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Ủy quyền sự kiện trên danh sách tài liệu (Ghim / Chép link / Xem nhanh / Thu gọn)
+      document.getElementById('sectionsContainer').addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+
+        if (action === 'toggle-section') {
+          const secId = btn.dataset.sec;
+          if (state.collapsedIds.has(secId)) state.collapsedIds.delete(secId);
+          else state.collapsedIds.add(secId);
+          render();
+        } else if (action === 'pin') {
+          const key = btn.dataset.key;
+          if (state.pinnedIds.has(key)) {
+            state.pinnedIds.delete(key);
+            showToast('Đã bỏ ghim tài liệu');
+          } else {
+            state.pinnedIds.add(key);
+            showToast('Đã ghim tài liệu vào mục "Đã ghim của tôi"');
+          }
+          savePinnedIds();
+          render();
+        } else if (action === 'copy') {
+          copyText(btn.dataset.url, 'Đã sao chép link tài liệu — dán vào Zalo để gửi!');
+        } else if (action === 'preview') {
+          openPreviewModal(btn.dataset.key);
+        }
+      });
+
+      // Modal xem nhanh
+      document.getElementById('closePreviewBtn').addEventListener('click', closePreviewModal);
+      document.getElementById('previewCopyBtn').addEventListener('click', () => {
+        if (state.currentPreviewUrl) {
+          copyText(state.currentPreviewUrl, 'Đã sao chép đường link tài liệu!');
+        }
+      });
+      document.getElementById('previewModal').addEventListener('click', e => {
+        if (e.target.id === 'previewModal') closePreviewModal();
+      });
+
+      // Phím tắt toàn trang (/ để tìm, Esc để đóng modal)
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closePreviewModal();
+          closeLightbox();
+          closeMobileSheet();
+        } else if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      // Nút lên đầu trang
+      const backTopBtn = document.getElementById('backTopBtn');
+      window.addEventListener('scroll', () => {
+        backTopBtn.classList.toggle('hidden', window.scrollY < 420);
+      }, { passive: true });
+
+      backTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     }
 
     function init() {
       bindEvents();
-      if (window.lucide) lucide.createIcons();
 
-      // Hiển thị tức thì từ bộ nhớ máy nếu có, đồng thời cập nhật ngầm từ Drive
+      // 1. Hiển thị ngay từ bộ nhớ đệm nếu có, nếu chưa có thì hiển thị bản dự phòng để mở trang tức thì
+      let loadedFromCache = false;
       try {
         const cached = JSON.parse(localStorage.getItem(LOCAL_CACHE_KEY) || 'null');
-        if (cached && cached.ok && Array.isArray(cached.sections)) {
-          applyData(cached);
+        if (cached && cached.ok && Array.isArray(cached.sections) && cached.sections.length > 0) {
+          applyData(cached, false);
+          loadedFromCache = true;
         }
       } catch (e) {}
 
+      if (!loadedFromCache && FALLBACK_DATA && FALLBACK_DATA.ok) {
+        applyData(FALLBACK_DATA, false);
+      }
+
+      // 2. Đồng bộ ngầm bản mới nhất từ Google Drive
       fetchFromDrive(false);
     }
 
-    window.addEventListener('load', init);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   </script>
 </body>
 </html>
